@@ -1,0 +1,34 @@
+# Environment files
+.env
+.env.*
+!.env.example
+src/.env
+src/.env.*
+!src/.env.example
+
+# Dependencies & compiled assets
+src/vendor/
+src/node_modules/
+src/public/build/
+src/public/hot
+src/public/storage
+
+# Logs & caches
+src/storage/logs/*.log
+src/storage/framework/cache/data/*
+!src/storage/framework/cache/data/.gitkeep
+src/storage/framework/sessions/*
+!src/storage/framework/sessions/.gitkeep
+src/storage/framework/views/*
+!src/storage/framework/views/.gitkeep
+
+# User uploaded files (keep seeder placeholders if any)
+src/storage/app/public/products/*
+!src/storage/app/public/products/.gitkeep
+!src/storage/app/public/products/seed-*.svg
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
