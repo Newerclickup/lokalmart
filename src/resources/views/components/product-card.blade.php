@@ -32,7 +32,7 @@
     </a>
 
     <div class="flex flex-1 flex-col p-3.5">
-        <span class="text-[11px] font-semibold uppercase tracking-wide text-primary-700">
+        <span class="block truncate text-[11px] font-semibold uppercase tracking-wide text-primary-700">
             {{ $product->category?->name }}
         </span>
         <a
@@ -64,7 +64,7 @@
                     <x-button
                         type="submit"
                         :variant="$isOutOfStock ? 'secondary' : 'primary'"
-                        size="sm"
+                        size="md"
                         class="w-full"
                         :disabled="$isOutOfStock"
                     >
@@ -72,7 +72,7 @@
                     </x-button>
                 </form>
             @else
-                <x-button :href="route('products.show', $product)" variant="secondary" size="sm" class="w-full">
+                <x-button :href="route('products.show', $product)" variant="secondary" size="md" class="w-full">
                     Lihat Detail
                 </x-button>
             @endauth
