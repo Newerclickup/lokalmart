@@ -68,7 +68,16 @@
 
             <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
                 <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">Gambar Saat Ini</p>
-                <img src="{{ $product->image_url }}" alt="Gambar saat ini untuk {{ $product->name }}" class="mt-2 h-28 w-28 rounded-xl border border-gray-200 object-cover">
+                <div class="mt-2 h-28 w-28 overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
+                    <img
+                        src="{{ $product->image_url }}"
+                        alt="{{ $product->name }}"
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.onerror=null;this.src='{{ \App\Models\Product::fallbackImageUrl() }}';"
+                        class="h-full w-full object-cover"
+                    >
+                </div>
             </div>
 
             <div>
