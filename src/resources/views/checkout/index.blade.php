@@ -20,7 +20,7 @@
                     <div class="mb-4 break-words rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm">
                         <span class="text-gray-500">Penerima:</span>
                         <span class="font-bold text-gray-900">{{ auth()->user()->name }}</span>
-                        <span class="break-all text-gray-400">({{ auth()->user()->email }})</span>
+                        <span class="break-all text-gray-600">({{ auth()->user()->email }})</span>
                     </div>
 
                     <label for="shipping_address" class="block text-sm font-semibold text-gray-700 mb-1.5">
@@ -31,6 +31,7 @@
                         name="shipping_address"
                         rows="4"
                         required
+                        autocomplete="street-address"
                         placeholder="Contoh: Jl. Merdeka Fiktif No. 45, Kel. Sukamaju, Kec. Coblong, Kota Bandung, Jawa Barat 40132"
                         class="min-h-[120px] w-full resize-y rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500"
                     >{{ old('shipping_address') }}</textarea>
@@ -51,24 +52,50 @@
             </form>
         </div>
 
-        {{-- Ringkasan Barang --}}
+        {{-- Ringkasan Checkout --}}
         <div class="min-w-0 lg:col-span-1">
-            <div class="space-y-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-                <h2 class="font-bold text-gray-900 text-base border-b border-gray-100 pb-3">Ringkasan Barang</h2>
+            <div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+                <h2 class="font-bold text-gray-900 text-base border-b border-gray-100 pb-3">Ringkasan Checkout</h2>
 
-                <div class="space-y-3 divide-y divide-gray-100">
+                <section class="space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wide text-gray-500">Daftar Item</h3>
                     @foreach($cartItems as $item)
-                        <div class="pt-3 first:pt-0 flex items-start justify-between gap-3 text-sm">
+                        <div class="flex items-start justify-between gap-3 text-sm">
                             <div class="min-w-0">
-                                <div class="font-semibold text-gray-900 truncate">{{ $item->product->name }}</div>
+                                <div class="line-clamp-2 font-semibold text-gray-900">{{ $item->product->name }}</div>
                                 <div class="text-xs text-gray-500">{{ $item->quantity }} x {{ $item->product->formatted_price }}</div>
                             </div>
-                            <div class="font-bold text-gray-900 shrink-0">
+                            <div class="shrink-0 font-bold text-gray-900">
                                 Rp {{ number_format($item->quantity * $item->product->price, 0, ',', '.') }}
                             </div>
                         </div>
                     @endforeach
-                </div>
+                </section>
+
+                <section class="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wide text-gray-500">Alamat Pengiriman</h3>
+                    <p class="mt-1 text-xs text-gray-500">
+                        Penerima: <span class="font-bold text-gray-900">{{ auth()->user()->name }}</span>
+                    </p>
+                    <p
+                        data-checkout-address-preview
+                        data-placeholder="Alamat diisi pada formulir pengiriman."
+                        class="mt-1 break-words text-sm text-gray-600"
+                    >{{ old('shipping_address') ?: 'Alamat diisi pada formulir pengiriman.' }}</p>
+                </section>
+
+                <section class="space-y-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wide text-gray-500">Metode Pembayaran Simulasi</h3>
+                    <p class="text-xs text-gray-500">Metode dipilih pada halaman simulasi pembayaran setelah pesanan dibuat.</p>
+                    <div class="space-y-2">
+                        @foreach(\App\Services\OrderStatusService::SIMULATION_METHODS as $method)
+                            <div class="flex items-center gap-3 rounded-xl border border-gray-200 p-3 text-sm">
+                                <span class="h-4 w-4 shrink-0 rounded-full border border-gray-400" aria-hidden="true"></span>
+                                <span class="font-semibold text-gray-800">{{ $method }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </section>
 
                 <div class="flex items-center justify-between gap-3 border-t border-gray-100 pt-3 font-extrabold text-gray-900">
                     <span>Total Tagihan</span>
