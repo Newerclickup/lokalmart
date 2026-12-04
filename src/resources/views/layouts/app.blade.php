@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'LokalMart — Marketplace Produk UMKM Nusantara')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col bg-gray-50 text-gray-800">
     {{-- Sticky Marketplace Header --}}
     <header class="sticky top-0 z-40 bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-md">
-        {{-- Top info bar --}}
-        <div class="border-b border-white/15 bg-brand-700/40 text-xs">
+        {{-- Top info bar (desktop/tablet) --}}
+        <div class="hidden border-b border-white/15 bg-brand-700/40 text-xs sm:block">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-4">
                 <span class="truncate">Dukung Produk Lokal UMKM Indonesia &bull; Pengiriman Terpercaya</span>
                 <div class="flex items-center gap-4 shrink-0">
@@ -35,11 +36,13 @@
             <div class="flex flex-wrap items-center justify-between gap-3 md:gap-6">
                 {{-- Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
-                    <div class="w-10 h-10 rounded-xl bg-white text-brand-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-                        </svg>
-                    </div>
+                    <img
+                        src="{{ asset('images/logo-mark.svg') }}"
+                        alt="LokalMart"
+                        width="40"
+                        height="40"
+                        class="w-10 h-10 rounded-xl shadow-sm group-hover:scale-105 transition"
+                    >
                     <div>
                         <span class="text-xl font-extrabold tracking-tight block leading-none">LokalMart</span>
                         <span class="text-[11px] text-orange-100 font-medium">Marketplace UMKM</span>
@@ -59,7 +62,7 @@
                             placeholder="Cari kopi gayo, keripik tempe, batik, tas rotan..."
                             class="w-full px-3 py-1.5 text-sm text-gray-800 placeholder-gray-400 bg-transparent focus:outline-none"
                         >
-                        <button type="submit" aria-label="Cari produk" class="bg-brand-500 hover:bg-brand-600 text-white px-4 py-1.5 rounded-md text-sm font-semibold transition flex items-center gap-1.5 shrink-0">
+                        <button type="submit" aria-label="Cari produk" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-md text-sm font-semibold transition flex items-center gap-1.5 shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
                             </svg>
@@ -68,81 +71,101 @@
                     </div>
                 </form>
 
-                {{-- Cart & Auth Actions --}}
-                <div class="order-2 md:order-3 flex items-center gap-3 shrink-0">
-                    <a href="{{ route('cart.index') }}" class="relative p-2 rounded-lg hover:bg-white/15 transition" title="Keranjang Belanja">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                {{-- Cart, Auth & Hamburger --}}
+                <div class="order-2 md:order-3 flex items-center gap-2 sm:gap-3 shrink-0">
+                    <a href="{{ route('cart.index') }}" class="relative p-2 rounded-lg hover:bg-white/15 transition" title="Keranjang Belanja" aria-label="Keranjang belanja">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
                         </svg>
                         @if(($headerCartCount ?? 0) > 0)
-                            <span class="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 px-1 rounded-full bg-white text-brand-600 text-[11px] font-bold flex items-center justify-center shadow">
+                            <span class="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 px-1 rounded-full bg-white text-primary-700 text-[11px] font-bold flex items-center justify-center shadow">
                                 {{ $headerCartCount }}
                             </span>
                         @endif
                     </a>
 
                     @auth
-                        <div class="flex items-center gap-2">
-                            <a href="{{ route('orders.index') }}" class="sm:hidden px-2.5 py-1.5 rounded-lg bg-white/15 text-xs font-semibold">
-                                Pesanan
-                            </a>
-                            <div class="hidden lg:flex flex-col text-right leading-tight">
+                        <div class="hidden lg:flex items-center gap-2">
+                            <div class="hidden xl:flex flex-col text-right leading-tight">
                                 <span class="text-xs font-semibold">{{ auth()->user()->name }}</span>
                                 <span class="text-[10px] text-orange-100">{{ auth()->user()->isAdmin() ? 'Admin Toko' : 'Pelanggan' }}</span>
                             </div>
                             <form action="{{ route('logout') }}" method="POST">
                                 @csrf
-                                <button type="submit" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
-                                    Keluar
-                                </button>
+                                <x-button type="submit" variant="secondary" size="sm">Keluar</x-button>
                             </form>
                         </div>
                     @else
-                        <div class="flex items-center gap-2">
-                            <a href="{{ route('login') }}" class="px-3 py-1.5 rounded-lg bg-white text-brand-600 hover:bg-orange-50 text-xs sm:text-sm font-bold transition shadow-sm">
-                                Masuk
-                            </a>
-                        </div>
+                        <x-button :href="route('login')" variant="secondary" size="sm" class="hidden lg:inline-flex">
+                            Masuk
+                        </x-button>
                     @endauth
+
+                    {{-- Hamburger menu pelanggan --}}
+                    <button
+                        type="button"
+                        id="customer-menu-toggle"
+                        class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 text-white transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                        aria-label="Buka menu"
+                        aria-controls="customer-mobile-menu"
+                        aria-expanded="false"
+                    >
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
+
+        {{-- Menu mobile pelanggan --}}
+        <nav
+            id="customer-mobile-menu"
+            class="hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-white/15 bg-white text-neutral-800 shadow-lg lg:hidden"
+            aria-label="Menu utama"
+        >
+            <div class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+                <a href="{{ route('home') }}" class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold transition hover:bg-primary-50 hover:text-primary-700">
+                    <span>Beranda / Katalog</span>
+                </a>
+                <a href="{{ route('cart.index') }}" class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold transition hover:bg-primary-50 hover:text-primary-700">
+                    <span>Keranjang Belanja</span>
+                    @if(($headerCartCount ?? 0) > 0)
+                        <span class="inline-flex min-w-[24px] items-center justify-center rounded-full bg-primary-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                            {{ $headerCartCount }}
+                        </span>
+                    @endif
+                </a>
+
+                @auth
+                    <a href="{{ route('orders.index') }}" class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold transition hover:bg-primary-50 hover:text-primary-700">
+                        <span>Pesanan Saya</span>
+                    </a>
+                    @if(auth()->user()->isAdmin())
+                        <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold transition hover:bg-primary-50 hover:text-primary-700">
+                            <span>Panel Admin Toko</span>
+                        </a>
+                    @endif
+
+                    <div class="mt-2 space-y-2 border-t border-neutral-100 pt-3">
+                        <p class="px-1 text-xs text-neutral-500">Masuk sebagai <span class="font-semibold text-neutral-700">{{ auth()->user()->name }}</span></p>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <x-button type="submit" variant="secondary" class="w-full">Keluar</x-button>
+                        </form>
+                    </div>
+                @else
+                    <div class="mt-2 grid grid-cols-2 gap-2 border-t border-neutral-100 pt-3">
+                        <x-button :href="route('login')" variant="secondary" class="w-full">Masuk</x-button>
+                        <x-button :href="route('register')" variant="primary" class="w-full">Daftar</x-button>
+                    </div>
+                @endauth
+            </div>
+        </nav>
     </header>
 
     {{-- Flash Messages --}}
-    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
-        @if(session('success'))
-            <div data-alert-box class="flex items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-sm shadow-sm">
-                <span>{{ session('success') }}</span>
-                <button type="button" data-dismiss-alert class="text-emerald-600 hover:text-emerald-900 font-bold">&times;</button>
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div data-alert-box class="flex items-center justify-between gap-3 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-sm shadow-sm">
-                <span>{{ session('error') }}</span>
-                <button type="button" data-dismiss-alert class="text-red-600 hover:text-red-900 font-bold">&times;</button>
-            </div>
-        @endif
-
-        @if(session('info'))
-            <div data-alert-box class="flex items-center justify-between gap-3 bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-xl text-sm shadow-sm">
-                <span>{{ session('info') }}</span>
-                <button type="button" data-dismiss-alert class="text-blue-600 hover:text-blue-900 font-bold">&times;</button>
-            </div>
-        @endif
-
-        @if($errors->any())
-            <div data-alert-box class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-sm shadow-sm">
-                <div class="font-semibold mb-1">Periksa kembali isian Anda:</div>
-                <ul class="list-disc list-inside space-y-0.5">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-    </div>
+    <x-flash class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-4" />
 
     {{-- Page Content --}}
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -150,15 +173,48 @@
     </main>
 
     {{-- Footer --}}
-    <footer class="bg-white border-t border-gray-200 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-brand-600">LokalMart</span>
-                <span>&copy; {{ date('Y') }} &bull; Etalase Resmi UMKM Nusantara</span>
+    <footer class="mt-12 border-t border-neutral-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="sm:col-span-2">
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
+                        <img src="{{ asset('images/logo-mark.svg') }}" alt="LokalMart" width="36" height="36" class="h-9 w-9 rounded-lg">
+                        <span class="text-lg font-extrabold text-primary-700">LokalMart</span>
+                    </a>
+                    <p class="mt-3 max-w-md text-sm text-neutral-500">
+                        Marketplace produk UMKM Nusantara. Dukung produk lokal berkualitas langsung dari perajin dan pelaku usaha daerah.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-neutral-500">Jelajahi</h2>
+                    <ul class="mt-3 space-y-2 text-sm">
+                        <li><a href="{{ route('home') }}" class="text-neutral-600 transition hover:text-primary-700">Katalog Produk</a></li>
+                        <li><a href="{{ route('cart.index') }}" class="text-neutral-600 transition hover:text-primary-700">Keranjang Belanja</a></li>
+                        <li><a href="{{ route('orders.index') }}" class="text-neutral-600 transition hover:text-primary-700">Pesanan Saya</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-neutral-500">Akun</h2>
+                    <ul class="mt-3 space-y-2 text-sm">
+                        @auth
+                            <li><a href="{{ route('orders.index') }}" class="text-neutral-600 transition hover:text-primary-700">Riwayat Pesanan</a></li>
+                            @if(auth()->user()->isAdmin())
+                                <li><a href="{{ route('admin.dashboard') }}" class="text-neutral-600 transition hover:text-primary-700">Panel Admin Toko</a></li>
+                            @endif
+                        @else
+                            <li><a href="{{ route('login') }}" class="text-neutral-600 transition hover:text-primary-700">Masuk</a></li>
+                            <li><a href="{{ route('register') }}" class="text-neutral-600 transition hover:text-primary-700">Daftar Akun</a></li>
+                        @endauth
+                    </ul>
+                </div>
             </div>
-            <p class="text-xs text-gray-400 text-center sm:text-right">
-                Aplikasi demo e-commerce UMKM dengan mode pembayaran simulasi (bukan transaksi finansial nyata).
-            </p>
+
+            <div class="mt-8 flex flex-col gap-2 border-t border-neutral-100 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+                <p>&copy; {{ date('Y') }} LokalMart &bull; Etalase Resmi UMKM Nusantara</p>
+                <p>Mode pembayaran simulasi — bukan transaksi finansial nyata.</p>
+            </div>
         </div>
     </footer>
 </body>

@@ -1,17 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Toggle sidebar admin pada layar mobile
-    const sidebarToggle = document.getElementById('admin-sidebar-toggle');
-    const sidebar = document.getElementById('admin-sidebar');
-    const backdrop = document.getElementById('admin-sidebar-backdrop');
-
-    if (sidebarToggle && sidebar && backdrop) {
-        const toggleSidebar = () => {
-            sidebar.classList.toggle('-translate-x-full');
-            backdrop.classList.toggle('hidden');
-        };
-        sidebarToggle.addEventListener('click', toggleSidebar);
-        backdrop.addEventListener('click', toggleSidebar);
-    }
+    initAdminSidebar();
+    initCustomerMenu();
 
     // Auto-dismiss flash banner secara opsional lewat tombol tutup
     document.querySelectorAll('[data-dismiss-alert]').forEach((btn) => {
@@ -26,7 +15,129 @@ document.addEventListener('DOMContentLoaded', () => {
     initPreventDoubleSubmit();
     initBackToTopButton();
     initStockLimitGuard();
+    initConfirmModals();
 });
+
+/**
+ * Navigasi 1: Sidebar admin mobile (buka/tutup + backdrop + Esc + inert).
+ */
+function initAdminSidebar() {
+    const toggle = document.getElementById('admin-sidebar-toggle');
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('admin-sidebar-backdrop');
+
+    if (!toggle || !sidebar || !backdrop) return;
+
+    const setOpen = (open) => {
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', String(open));
+
+        if (window.innerWidth < 1024) {
+            sidebar.toggleAttribute('inert', !open);
+            document.body.classList.toggle('overflow-hidden', open);
+        } else {
+            sidebar.removeAttribute('inert');
+            document.body.classList.remove('overflow-hidden');
+        }
+    };
+
+    toggle.addEventListener('click', () => {
+        const isOpen = !sidebar.classList.contains('-translate-x-full');
+        setOpen(!isOpen);
+    });
+
+    backdrop.addEventListener('click', () => setOpen(false));
+
+    sidebar.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth < 1024) setOpen(false);
+        });
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setOpen(false);
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+            sidebar.removeAttribute('inert');
+            document.body.classList.remove('overflow-hidden');
+            backdrop.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+        } else {
+            setOpen(false);
+        }
+    });
+
+    if (window.innerWidth < 1024) setOpen(false);
+}
+
+/**
+ * Navigasi 2: Menu hamburger navbar pelanggan (mobile/tablet).
+ */
+function initCustomerMenu() {
+    const toggle = document.getElementById('customer-menu-toggle');
+    const menu = document.getElementById('customer-mobile-menu');
+
+    if (!toggle || !menu) return;
+
+    const setOpen = (open) => {
+        menu.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    };
+
+    toggle.addEventListener('click', () => {
+        setOpen(menu.classList.contains('hidden'));
+    });
+
+    document.addEventListener('click', (event) => {
+        if (menu.classList.contains('hidden')) return;
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setOpen(false);
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) setOpen(false);
+    });
+}
+
+/**
+ * 6. Modal Konfirmasi Berbasis <dialog> Native
+ * Trigger: elemen dengan atribut data-confirm-open="id-dialog".
+ * Tutup: data-confirm-close di dalam dialog, tombol Esc, atau klik backdrop.
+ */
+function initConfirmModals() {
+    document.querySelectorAll('[data-confirm-open]').forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            const id = trigger.getAttribute('data-confirm-open');
+            const dialog = id ? document.getElementById(id) : null;
+
+            if (!dialog || typeof dialog.showModal !== 'function') return;
+
+            event.preventDefault();
+            dialog.showModal();
+        });
+    });
+
+    document.querySelectorAll('dialog[data-confirm-modal]').forEach((dialog) => {
+        dialog.querySelectorAll('[data-confirm-close]').forEach((btn) => {
+            btn.addEventListener('click', () => dialog.close());
+        });
+
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) dialog.close();
+        });
+    });
+}
 
 /**
  * 1. Live Preview Gambar Produk & Validasi Cepat Ukuran File (Maks 2MB)
