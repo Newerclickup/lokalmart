@@ -9,6 +9,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gray-100 text-gray-800 flex">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-brand-700 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2">
+        Lewati ke konten utama
+    </a>
+
     {{-- Backdrop mobile --}}
     <div id="admin-sidebar-backdrop" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"></div>
 
@@ -30,24 +34,29 @@
             </a>
         </div>
 
-        <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
+        <nav aria-label="Menu admin" class="flex-1 px-3 py-4 space-y-1 text-sm">
             <a href="{{ route('admin.dashboard') }}"
+               @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.dashboard') ? 'bg-primary-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <span>Ringkasan Toko</span>
             </a>
             <a href="{{ route('admin.orders.index') }}"
+               @if(request()->routeIs('admin.orders.*')) aria-current="page" @endif
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.orders.*') ? 'bg-primary-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <span>Kelola Pesanan</span>
             </a>
             <a href="{{ route('admin.products.index') }}"
+               @if(request()->routeIs('admin.products.*')) aria-current="page" @endif
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.products.*') ? 'bg-primary-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <span>Kelola Produk</span>
             </a>
             <a href="{{ route('admin.categories.index') }}"
+               @if(request()->routeIs('admin.categories.*')) aria-current="page" @endif
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.categories.*') ? 'bg-primary-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <span>Kelola Kategori</span>
             </a>
             <a href="{{ route('admin.reports.index') }}"
+               @if(request()->routeIs('admin.reports.*')) aria-current="page" @endif
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.reports.*') ? 'bg-primary-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <span>Laporan Penjualan</span>
             </a>
@@ -73,7 +82,7 @@
                 <button
                     type="button"
                     id="admin-sidebar-toggle"
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 text-neutral-600 transition hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 lg:hidden"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 text-neutral-600 transition hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 lg:hidden"
                     aria-label="Buka menu"
                     aria-controls="admin-sidebar"
                     aria-expanded="false"
@@ -91,7 +100,7 @@
             </div>
         </header>
 
-        <main class="flex-1 p-4 sm:p-6 space-y-6">
+        <main id="main-content" tabindex="-1" class="flex-1 p-4 sm:p-6 space-y-6">
             <x-flash />
 
             @yield('content')
