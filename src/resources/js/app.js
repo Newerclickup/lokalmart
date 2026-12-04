@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initBackToTopButton();
     initStockLimitGuard();
     initConfirmModals();
+    initCatalogFilterAccordion();
+    initCheckoutAddressPreview();
 });
 
 /**
@@ -32,6 +34,7 @@ function initAdminSidebar() {
         sidebar.classList.toggle('-translate-x-full', !open);
         backdrop.classList.toggle('hidden', !open);
         toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
 
         if (window.innerWidth < 1024) {
             sidebar.toggleAttribute('inert', !open);
@@ -102,7 +105,9 @@ function initCustomerMenu() {
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') setOpen(false);
+        if (event.key !== 'Escape' || menu.classList.contains('hidden')) return;
+        setOpen(false);
+        toggle.focus();
     });
 
     window.addEventListener('resize', () => {
@@ -140,6 +145,29 @@ function initConfirmModals() {
 }
 
 /**
+ * 7. Accordion Filter Katalog di Layar Kecil
+ */
+function initCatalogFilterAccordion() {
+    const toggle = document.getElementById('catalog-filter-toggle');
+    const panel = document.getElementById('catalog-filter-panel');
+    if (!toggle || !panel) return;
+
+    const label = toggle.querySelector('[data-catalog-filter-label]');
+
+    const setOpen = (open) => {
+        panel.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', String(open));
+        if (label) label.textContent = open ? 'Sembunyikan Filter' : 'Tampilkan Filter';
+    };
+
+    toggle.addEventListener('click', () => setOpen(panel.classList.contains('hidden')));
+
+    const syncViewport = () => setOpen(window.innerWidth >= 1024);
+    window.addEventListener('resize', syncViewport);
+    syncViewport();
+}
+
+/**
  * 1. Live Preview Gambar Produk & Validasi Cepat Ukuran File (Maks 2MB)
  */
 function initImageUploadPreview() {
@@ -160,14 +188,14 @@ function initImageUploadPreview() {
             previewBox.className = 'lm-image-preview-box';
 
             if (!allowedTypes.includes(file.type)) {
-                previewBox.innerHTML = `<span style="color:#dc2626;font-size:0.875rem;font-weight:500;">Format tidak didukung. Pilih gambar JPG, PNG, atau WebP.</span>`;
+                previewBox.innerHTML = `<span role="alert" style="color:#dc2626;font-size:0.875rem;font-weight:500;">Format tidak didukung. Pilih gambar JPG, PNG, atau WebP.</span>`;
                 input.insertAdjacentElement('afterend', previewBox);
                 input.value = '';
                 return;
             }
 
             if (file.size > maxSizeBytes) {
-                previewBox.innerHTML = `<span style="color:#dc2626;font-size:0.875rem;font-weight:500;">Ukuran file ${(file.size / 1024 / 1024).toFixed(2)} MB melebihi batas maksimal 2 MB.</span>`;
+                previewBox.innerHTML = `<span role="alert" style="color:#dc2626;font-size:0.875rem;font-weight:500;">Ukuran file ${(file.size / 1024 / 1024).toFixed(2)} MB melebihi batas maksimal 2 MB.</span>`;
                 input.insertAdjacentElement('afterend', previewBox);
                 input.value = '';
                 return;
@@ -177,7 +205,7 @@ function initImageUploadPreview() {
             reader.onload = (e) => {
                 const sizeKB = Math.round(file.size / 1024);
                 previewBox.innerHTML = `
-                    <img src="${e.target.result}" alt="Preview Produk" />
+                    <img src="${e.target.result}" alt="Pratinjau ${escapeHtml(file.name)}" />
                     <div style="font-size:0.8125rem;color:#334155;">
                         <div style="font-weight:600;">${escapeHtml(file.name)}</div>
                         <div style="color:#64748b;">${sizeKB} KB • Siap diunggah</div>
@@ -210,18 +238,33 @@ function initAutoDismissAlerts() {
  * 3. Cegah Double-Submit pada Form Checkout, Pembayaran & Simpan Data
  */
 function initPreventDoubleSubmit() {
-    const forms = document.querySelectorAll('form[method="POST"], form[method="post"]');
+    document.querySelectorAll('form').forEach((form) => {
+        const method = (form.getAttribute('method') || '').toUpperCase();
+        if (method !== 'POST') return;
 
-    forms.forEach((form) => {
-        form.addEventListener('submit', () => {
-            const submitBtn = form.querySelector('button[type="submit"]:not([data-allow-multi])');
-            if (!submitBtn || submitBtn.disabled) return;
+        form.addEventListener('submit', (event) => {
+            const fallback = form.querySelector('button[type="submit"]:not([data-allow-multi])');
+            const submitBtn = event.submitter instanceof HTMLButtonElement ? event.submitter : fallback;
 
-            submitBtn.dataset.originalText = submitBtn.textContent.trim();
+            if (!submitBtn || submitBtn.disabled || submitBtn.hasAttribute('data-allow-multi')) return;
+
+            submitBtn.dataset.originalHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
             submitBtn.style.opacity = '0.7';
             submitBtn.style.cursor = 'not-allowed';
-            submitBtn.textContent = 'Memproses...';
+            submitBtn.setAttribute('aria-busy', 'true');
+            submitBtn.innerHTML = '<span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true"></span><span>Memproses...</span>';
+        });
+    });
+
+    window.addEventListener('pageshow', () => {
+        document.querySelectorAll('button[data-original-html][disabled]').forEach((btn) => {
+            btn.disabled = false;
+            btn.style.opacity = '';
+            btn.style.cursor = '';
+            btn.removeAttribute('aria-busy');
+            btn.innerHTML = btn.dataset.originalHtml;
+            delete btn.dataset.originalHtml;
         });
     });
 }
@@ -265,6 +308,25 @@ function initBackToTopButton() {
     window.addEventListener('scroll', () => {
         btn.classList.toggle('is-visible', window.scrollY > 320);
     }, { passive: true });
+}
+
+function initCheckoutAddressPreview() {
+    const input = document.getElementById('shipping_address');
+    const preview = document.querySelector('[data-checkout-address-preview]');
+
+    if (!input || !preview) return;
+
+    const placeholder = preview.dataset.placeholder || 'Alamat diisi pada formulir pengiriman.';
+
+    const sync = () => {
+        const address = input.value.trim();
+        preview.textContent = address || placeholder;
+        preview.classList.toggle('text-gray-600', !address);
+        preview.classList.toggle('text-gray-900', Boolean(address));
+    };
+
+    input.addEventListener('input', sync);
+    sync();
 }
 
 function escapeHtml(str) {
