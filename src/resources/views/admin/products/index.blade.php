@@ -54,7 +54,16 @@
                             <tr class="hover:bg-gray-50">
                                 <td class="px-4 py-3.5 sm:px-5">
                                     <div class="flex items-center gap-3">
-                                        <img src="{{ $product->image_url }}" alt="Gambar produk {{ $product->name }}" loading="lazy" class="h-12 w-12 shrink-0 rounded-lg border border-gray-200 object-cover">
+                                        <div class="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
+                                            <img
+                                                src="{{ $product->image_url }}"
+                                                alt="{{ $product->name }}"
+                                                loading="lazy"
+                                                decoding="async"
+                                                onerror="this.onerror=null;this.src='{{ \App\Models\Product::fallbackImageUrl() }}';"
+                                                class="h-full w-full object-cover"
+                                            >
+                                        </div>
                                         <div class="min-w-0">
                                             <div class="font-bold text-gray-900">{{ $product->name }}</div>
                                             <div class="hidden font-mono text-xs text-gray-500 sm:block">{{ $product->slug }}</div>

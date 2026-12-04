@@ -19,7 +19,14 @@
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
             {{-- Gambar Produk --}}
             <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 border border-gray-200">
-                <img src="{{ $product->image_url }}" alt="Foto produk {{ $product->name }}" class="w-full h-full object-cover">
+                <img
+                    src="{{ $product->image_url }}"
+                    alt="{{ $product->name }}"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.onerror=null;this.src='{{ \App\Models\Product::fallbackImageUrl() }}';"
+                    class="w-full h-full object-cover"
+                >
             </div>
 
             {{-- Informasi Produk --}}

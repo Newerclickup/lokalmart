@@ -31,7 +31,14 @@
                     <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
                         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
                             <a href="{{ route('products.show', $product) }}" class="h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-100 sm:h-24 sm:w-24">
-                                <img src="{{ $product->image_url }}" alt="Foto produk {{ $product->name }}" class="h-full w-full object-cover">
+                                <img
+                                    src="{{ $product->image_url }}"
+                                    alt="{{ $product->name }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                    onerror="this.onerror=null;this.src='{{ \App\Models\Product::fallbackImageUrl() }}';"
+                                    class="h-full w-full object-cover"
+                                >
                             </a>
 
                             <div class="min-w-0 flex-1">
