@@ -4,96 +4,110 @@
 @section('page_title', 'Ringkasan Toko')
 
 @section('content')
-    {{-- Kartu Statistik --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-            <div class="text-xs font-semibold text-gray-500 uppercase">Total Produk</div>
-            <div class="text-3xl font-black text-gray-900 mt-1">{{ $totalProducts }}</div>
-            <div class="text-xs text-gray-500 mt-1">Produk terdaftar di katalog</div>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-2xl border border-t-4 border-gray-200 border-t-blue-500 bg-white p-5 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wide text-gray-500">Total Produk</div>
+            <div class="mt-2 text-2xl font-black text-gray-900 sm:text-3xl">{{ $totalProducts }}</div>
+            <p class="mt-1 text-xs text-gray-500">Produk terdaftar di katalog</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-            <div class="text-xs font-semibold text-gray-500 uppercase">Stok Menipis (&le; 5)</div>
-            <div class="text-3xl font-black {{ $lowStockProducts->count() > 0 ? 'text-amber-600' : 'text-emerald-600' }} mt-1">
+        <div class="rounded-2xl border border-t-4 border-gray-200 border-t-amber-500 bg-white p-5 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wide text-gray-500">Stok Menipis (&le; 5)</div>
+            <div class="mt-2 text-2xl font-black {{ $lowStockProducts->count() > 0 ? 'text-amber-600' : 'text-emerald-600' }} sm:text-3xl">
                 {{ $lowStockProducts->count() }}
             </div>
-            <div class="text-xs text-gray-500 mt-1">Perlu restock segera</div>
+            <p class="mt-1 text-xs text-gray-500">Perlu restock segera</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-            <div class="text-xs font-semibold text-gray-500 uppercase">Total Pesanan Masuk</div>
-            <div class="text-3xl font-black text-gray-900 mt-1">{{ $totalOrders }}</div>
-            <div class="text-xs text-gray-500 mt-1">
+        <div class="rounded-2xl border border-t-4 border-gray-200 border-t-brand-500 bg-white p-5 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wide text-gray-500">Total Pesanan Masuk</div>
+            <div class="mt-2 text-2xl font-black text-gray-900 sm:text-3xl">{{ $totalOrders }}</div>
+            <p class="mt-1 text-xs text-gray-500">
                 {{ $pendingOrdersCount }} menunggu bayar &bull; {{ $processingOrdersCount }} diproses
-            </div>
+            </p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-            <div class="text-xs font-semibold text-gray-500 uppercase">Total Omzet (Lunas)</div>
-            <div class="text-2xl font-black text-brand-600 mt-1">
+        <div class="rounded-2xl border border-t-4 border-gray-200 border-t-emerald-500 bg-white p-5 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wide text-gray-500">Total Omzet (Lunas)</div>
+            <div class="mt-2 text-xl font-black text-brand-600 sm:text-2xl">
                 Rp {{ number_format($totalRevenue, 0, ',', '.') }}
             </div>
-            <div class="text-xs text-gray-500 mt-1">Hanya dari pembayaran simulasi lunas</div>
+            <p class="mt-1 text-xs text-gray-500">Hanya dari pembayaran simulasi lunas</p>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        {{-- Produk Stok Menipis --}}
-        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-                <h2 class="font-bold text-gray-900 text-base">Daftar Produk Stok Menipis (&le; 5)</h2>
-                <a href="{{ route('admin.products.index') }}" class="text-xs font-semibold text-brand-600 hover:underline">Kelola Produk</a>
-            </div>
-
-            @if($lowStockProducts->isEmpty())
-                <div class="p-6 text-sm text-gray-500 text-center">Semua produk memiliki stok aman (&gt; 5 unit).</div>
-            @else
-                <div class="divide-y divide-gray-100">
-                    @foreach($lowStockProducts as $product)
-                        <div class="px-5 py-3 flex items-center justify-between gap-3">
-                            <div class="min-w-0">
-                                <div class="font-semibold text-sm text-gray-900 truncate">{{ $product->name }}</div>
-                                <div class="text-xs text-gray-500">{{ $product->category?->name }} &bull; {{ $product->formatted_price }}</div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <span class="px-2.5 py-1 rounded-full text-xs font-bold {{ $product->stock === 0 ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800' }}">
-                                    Stok: {{ $product->stock }}
-                                </span>
-                                <a href="{{ route('admin.products.edit', $product) }}" class="text-xs font-semibold text-brand-600 hover:underline">
-                                    Ubah
-                                </a>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-        </div>
-
-        {{-- Pesanan Terbaru --}}
-        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-                <h2 class="font-bold text-gray-900 text-base">Pesanan Terbaru</h2>
-                <a href="{{ route('admin.orders.index') }}" class="text-xs font-semibold text-brand-600 hover:underline">Semua Pesanan</a>
+    <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
+                <h2 class="text-base font-bold text-gray-900">Pesanan Terbaru</h2>
+                <x-button :href="route('admin.orders.index')" variant="secondary">Semua Pesanan</x-button>
             </div>
 
             @if($recentOrders->isEmpty())
-                <div class="p-6 text-sm text-gray-500 text-center">Belum ada pesanan masuk.</div>
+                <div class="p-6 text-center text-sm text-gray-500">Belum ada pesanan masuk.</div>
             @else
-                <div class="divide-y divide-gray-100">
+                <ul class="divide-y divide-gray-100">
                     @foreach($recentOrders as $order)
-                        <a href="{{ route('admin.orders.show', $order) }}" class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-gray-50 transition">
-                            <div>
-                                <div class="font-bold text-sm text-gray-900">{{ $order->order_code }}</div>
-                                <div class="text-xs text-gray-500">{{ $order->user?->name }} &bull; {{ $order->created_at->format('d M Y H:i') }}</div>
-                            </div>
-                            <div class="text-right">
-                                <div class="font-bold text-sm text-brand-600">{{ $order->formatted_total_price }}</div>
-                                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold border {{ $order->status_badge_class }}">
-                                    {{ $order->status_label }}
-                                </span>
-                            </div>
-                        </a>
+                        <li>
+                            <a href="{{ route('admin.orders.show', $order) }}" class="flex items-center justify-between gap-3 px-5 py-3 transition hover:bg-gray-50">
+                                <div class="min-w-0">
+                                    <div class="text-sm font-bold text-gray-900">{{ $order->order_code }}</div>
+                                    <div class="truncate text-xs text-gray-500">
+                                        {{ $order->user?->name }} &bull; {{ $order->created_at->format('d M Y H:i') }}
+                                    </div>
+                                </div>
+                                <div class="shrink-0 text-right">
+                                    <div class="text-sm font-bold text-brand-600">{{ $order->formatted_total_price }}</div>
+                                    <div class="mt-1 flex justify-end">
+                                        <x-order-status-badge :status="$order->status" :label="$order->status_label" />
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
                     @endforeach
+                </ul>
+            @endif
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
+                <h2 class="text-base font-bold text-gray-900">Stok Menipis (&le; 5)</h2>
+                <x-button :href="route('admin.products.index')" variant="secondary">Kelola Produk</x-button>
+            </div>
+
+            @if($lowStockProducts->isEmpty())
+                <div class="p-6 text-center text-sm text-gray-500">Semua produk memiliki stok aman (&gt; 5 unit).</div>
+            @else
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[560px] text-left text-sm">
+                        <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+                            <tr>
+                                <th scope="col" class="px-5 py-3">Produk</th>
+                                <th scope="col" class="px-5 py-3">Kategori</th>
+                                <th scope="col" class="px-5 py-3 text-right">Harga</th>
+                                <th scope="col" class="px-5 py-3 text-center">Stok</th>
+                                <th scope="col" class="px-5 py-3 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            @foreach($lowStockProducts as $product)
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-5 py-3 font-semibold text-gray-900">{{ $product->name }}</td>
+                                    <td class="px-5 py-3 text-gray-500">{{ $product->category?->name ?? '-' }}</td>
+                                    <td class="px-5 py-3 text-right text-gray-700">{{ $product->formatted_price }}</td>
+                                    <td class="px-5 py-3 text-center">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold {{ $product->stock === 0 ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800' }}">
+                                            <span class="h-1.5 w-1.5 rounded-full {{ $product->stock === 0 ? 'bg-red-500' : 'bg-amber-500' }}"></span>
+                                            {{ $product->stock === 0 ? 'Stok Habis' : 'Sisa ' . $product->stock }}
+                                        </span>
+                                    </td>
+                                    <td class="px-5 py-3 text-right">
+                                        <x-button :href="route('admin.products.edit', $product)" variant="secondary">Ubah</x-button>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             @endif
         </div>
