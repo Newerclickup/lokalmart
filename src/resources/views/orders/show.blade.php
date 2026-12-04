@@ -20,9 +20,7 @@
                 </div>
             </div>
             <div class="flex flex-col sm:items-end gap-1.5">
-                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold border {{ $order->status_badge_class }}">
-                    {{ $order->status_label }}
-                </span>
+                <x-order-status-badge :status="$order->status" :label="$order->status_label" />
                 <span class="text-xs text-gray-500">
                     Status Pembayaran: <strong class="text-gray-800">{{ $order->payment_status_label }}</strong>
                 </span>
@@ -47,14 +45,26 @@
                     $keys = array_keys($steps);
                     $currentIdx = array_search($order->status, $keys, true);
                 @endphp
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-4 sm:gap-3">
                     @foreach($steps as $key => $label)
                         @php
                             $idx = array_search($key, $keys, true);
-                            $reached = $currentIdx !== false && $idx <= $currentIdx;
+                            $isCurrent = $idx === $currentIdx;
+                            $isReached = $currentIdx !== false && $idx < $currentIdx;
                         @endphp
-                        <div class="p-3 rounded-xl border text-center {{ $reached ? 'bg-orange-50 border-brand-300 text-brand-700' : 'bg-gray-50 border-gray-200 text-gray-400' }}">
-                            <div class="text-xs font-extrabold">{{ $loop->iteration }}. {{ $label }}</div>
+                        <div
+                            @if($isCurrent) aria-current="step" @endif
+                            class="flex items-center gap-3 rounded-xl border p-3 {{ $isCurrent ? 'border-brand-500 bg-brand-600 text-white shadow-md ring-2 ring-brand-200' : ($isReached ? 'border-brand-200 bg-orange-50 text-brand-700' : 'border-gray-200 bg-gray-50 text-gray-600') }}"
+                        >
+                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold {{ $isCurrent ? 'bg-white text-brand-700' : ($isReached ? 'bg-brand-100 text-brand-700' : 'bg-gray-200 text-gray-600') }}">
+                                {{ $isReached ? '✓' : $loop->iteration }}
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold sm:text-sm">{{ $label }}</div>
+                                <div class="text-[11px] {{ $isCurrent ? 'text-white' : ($isReached ? 'text-brand-700' : 'text-gray-600') }}">
+                                    {{ $isCurrent ? 'Status saat ini' : ($isReached ? 'Selesai' : 'Belum tercapai') }}
+                                </div>
+                            </div>
                         </div>
                     @endforeach
                 </div>
@@ -85,10 +95,10 @@
                 <table class="w-full text-sm text-left">
                     <thead class="bg-gray-50 text-xs uppercase text-gray-500">
                         <tr>
-                            <th class="px-4 py-3">Produk</th>
-                            <th class="px-4 py-3 text-right">Harga Satuan</th>
-                            <th class="px-4 py-3 text-center">Jumlah</th>
-                            <th class="px-4 py-3 text-right">Subtotal</th>
+                            <th scope="col" class="px-4 py-3">Produk</th>
+                            <th scope="col" class="px-4 py-3 text-right">Harga Satuan</th>
+                            <th scope="col" class="px-4 py-3 text-center">Jumlah</th>
+                            <th scope="col" class="px-4 py-3 text-right">Subtotal</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
@@ -116,17 +126,23 @@
         {{-- Aksi Pelanggan saat pending_payment --}}
         @if($order->status === \App\Models\Order::STATUS_PENDING_PAYMENT)
             <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-gray-100">
-                <form action="{{ route('orders.cancel', $order) }}" method="POST" onsubmit="return confirm('Yakin ingin membatalkan pesanan ini? Stok produk akan dikembalikan.');">
-                    @csrf
-                    <button type="submit" class="px-5 py-2.5 rounded-xl border border-red-300 text-red-600 hover:bg-red-50 text-sm font-bold transition">
-                        Batalkan Pesanan
-                    </button>
-                </form>
+                <x-button type="button" variant="danger" data-confirm-open="cancel-order-{{ $order->id }}">
+                    Batalkan Pesanan
+                </x-button>
 
-                <a href="{{ route('orders.payment', $order) }}" class="px-6 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold transition shadow-sm">
+                <x-button :href="route('orders.payment', $order)">
                     Bayar Sekarang (Simulasi)
-                </a>
+                </x-button>
             </div>
+
+            <x-confirm-modal
+                id="cancel-order-{{ $order->id }}"
+                title="Batalkan pesanan?"
+                description="Pesanan {{ $order->order_code }} akan dibatalkan dan stok seluruh item dikembalikan ke etalase toko."
+                confirm-label="Ya, batalkan pesanan"
+                :action="route('orders.cancel', $order)"
+                method="POST"
+            />
         @endif
     </div>
 @endsection

@@ -7,13 +7,13 @@
         {{-- Banner Disclaimer Wajib --}}
         <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm">
             <div class="flex items-start gap-3">
-                <div class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-black uppercase shrink-0">
+                <div class="px-2.5 py-1 rounded-lg bg-amber-700 text-white text-xs font-black uppercase shrink-0">
                     Demo
                 </div>
                 <div>
-                    <h2 class="font-extrabold text-amber-900 text-base">
+                    <h1 class="font-extrabold text-amber-900 text-base">
                         SIMULASI PEMBAYARAN - Bukan transaksi uang sungguhan
-                    </h2>
+                    </h1>
                     <p class="text-xs sm:text-sm text-amber-800 mt-1">
                         Halaman ini hanya mensimulasikan alur pembayaran e-commerce untuk keperluan pengujian sistem LokalMart. Tidak ada dana nyata yang dipotong dan tidak terhubung ke rekening bank atau e-wallet sungguhan.
                     </p>
@@ -35,8 +35,8 @@
 
             <form action="{{ route('orders.simulatePay', $order) }}" method="POST" class="space-y-4">
                 @csrf
-                <div>
-                    <label class="block text-sm font-bold text-gray-800 mb-3">Pilih Metode Pembayaran Simulasi:</label>
+                <fieldset>
+                    <legend class="block text-sm font-bold text-gray-800 mb-3">Pilih Metode Pembayaran Simulasi:</legend>
                     <div class="space-y-2.5">
                         @foreach($methods as $method)
                             <label class="flex items-center gap-3 p-4 rounded-xl border border-gray-200 hover:border-brand-400 cursor-pointer transition has-[:checked]:border-brand-500 has-[:checked]:bg-orange-50/50">
@@ -45,7 +45,7 @@
                                     name="payment_method"
                                     value="{{ $method }}"
                                     @checked($loop->first || old('payment_method') === $method)
-                                    class="text-brand-500 focus:ring-brand-500"
+                                    class="text-brand-500 focus:ring-2 focus:ring-brand-500"
                                 >
                                 <div>
                                     <div class="font-bold text-sm text-gray-900">{{ $method }}</div>
@@ -54,13 +54,13 @@
                             </label>
                         @endforeach
                     </div>
-                </div>
+                </fieldset>
 
                 <div class="pt-3 flex flex-wrap items-center justify-between gap-3">
-                    <a href="{{ route('orders.show', $order) }}" class="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">
+                    <a href="{{ route('orders.show', $order) }}" class="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                         Kembali ke Detail
                     </a>
-                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition shadow-sm">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-extrabold transition shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2">
                         Simulasikan Pembayaran Berhasil
                     </button>
                 </div>

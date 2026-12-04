@@ -91,8 +91,8 @@ article.bg-white {
     right: 1.5rem;
     bottom: 1.5rem;
     z-index: 40;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 9999px;
     background-color: #ee4d2d;
     color: #ffffff;
@@ -116,6 +116,22 @@ article.bg-white {
 
 .lm-back-to-top:hover {
     background-color: #d73211;
+}
+
+.lm-back-to-top:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #b3240a;
+}
+
+#admin-sidebar a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+#customer-mobile-menu a:focus-visible {
+    outline: 2px solid #b3240a;
+    outline-offset: 2px;
 }
 
 /* Modal Konfirmasi Berbasis <dialog> Native */

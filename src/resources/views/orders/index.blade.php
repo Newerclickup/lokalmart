@@ -8,19 +8,16 @@
             <h1 class="text-2xl font-extrabold text-gray-900">Pesanan Saya</h1>
             <p class="text-sm text-gray-500">Pantau status pesanan dan riwayat transaksi Anda di LokalMart.</p>
         </div>
-        <a href="{{ route('home') }}" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold transition">
-            Belanja Lagi
-        </a>
+        <x-button :href="route('home')">Belanja Lagi</x-button>
     </div>
 
     @if($orders->isEmpty())
-        <div class="bg-white rounded-2xl border border-gray-200 p-10 text-center shadow-sm">
-            <h2 class="text-lg font-bold text-gray-900">Belum ada pesanan</h2>
-            <p class="text-sm text-gray-500 mt-1">Anda belum pernah membuat pesanan. Yuk mulai belanja produk UMKM!</p>
-            <a href="{{ route('home') }}" class="inline-block mt-4 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold transition">
-                Lihat Katalog Produk
-            </a>
-        </div>
+        <x-empty-state
+            title="Belum ada pesanan"
+            description="Anda belum pernah membuat pesanan. Yuk mulai belanja produk UMKM!"
+        >
+            <x-button :href="route('home')">Lihat Katalog Produk</x-button>
+        </x-empty-state>
     @else
         <div class="space-y-4">
             @foreach($orders as $order)
@@ -29,12 +26,10 @@
                         <div>
                             <span class="text-xs text-gray-500">Kode Pesanan:</span>
                             <span class="font-extrabold text-gray-900 ml-1">{{ $order->order_code }}</span>
-                            <span class="text-xs text-gray-400 ml-2">{{ $order->created_at->format('d M Y, H:i') }} WIB</span>
+                            <span class="text-xs text-gray-500 ml-2">{{ $order->created_at->format('d M Y, H:i') }} WIB</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold border {{ $order->status_badge_class }}">
-                                {{ $order->status_label }}
-                            </span>
+                            <x-order-status-badge :status="$order->status" :label="$order->status_label" />
                         </div>
                     </div>
 
@@ -43,7 +38,7 @@
                             <div class="flex items-center justify-between text-sm">
                                 <span class="text-gray-700">
                                     {{ $item->product?->name ?? 'Produk' }}
-                                    <span class="text-gray-400">&times; {{ $item->quantity }}</span>
+                                    <span class="text-gray-500">&times; {{ $item->quantity }}</span>
                                 </span>
                                 <span class="font-semibold text-gray-900">{{ $item->formatted_subtotal }}</span>
                             </div>
@@ -59,13 +54,13 @@
 
                         <div class="flex flex-wrap items-center gap-2">
                             @if($order->status === \App\Models\Order::STATUS_PENDING_PAYMENT)
-                                <a href="{{ route('orders.payment', $order) }}" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition">
+                                <x-button :href="route('orders.payment', $order)" size="sm">
                                     Bayar (Simulasi)
-                                </a>
+                                </x-button>
                             @endif
-                            <a href="{{ route('orders.show', $order) }}" class="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-bold transition">
+                            <x-button :href="route('orders.show', $order)" variant="secondary" size="sm">
                                 Detail Pesanan
-                            </a>
+                            </x-button>
                         </div>
                     </div>
                 </div>
