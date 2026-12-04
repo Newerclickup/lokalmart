@@ -20,7 +20,7 @@
         ($hasError ? $errorId : '')
     );
 
-    $classes = 'w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-neutral-900 outline-none transition focus:ring-2 ' .
+    $classes = 'min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-neutral-900 outline-none transition focus:ring-2 ' .
         ($hasError
             ? 'border-danger-400 focus:border-danger-500 focus:ring-danger-200'
             : 'border-neutral-300 focus:border-primary-500 focus:ring-primary-200');
