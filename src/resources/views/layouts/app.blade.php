@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'LokalMart — Marketplace Produk UMKM Nusantara')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col bg-gray-50 text-gray-800">
@@ -35,11 +36,13 @@
             <div class="flex flex-wrap items-center justify-between gap-3 md:gap-6">
                 {{-- Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
-                    <div class="w-10 h-10 rounded-xl bg-white text-brand-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-                        </svg>
-                    </div>
+                    <img
+                        src="{{ asset('images/logo-mark.svg') }}"
+                        alt="LokalMart"
+                        width="40"
+                        height="40"
+                        class="w-10 h-10 rounded-xl shadow-sm group-hover:scale-105 transition"
+                    >
                     <div>
                         <span class="text-xl font-extrabold tracking-tight block leading-none">LokalMart</span>
                         <span class="text-[11px] text-orange-100 font-medium">Marketplace UMKM</span>
@@ -110,39 +113,7 @@
     </header>
 
     {{-- Flash Messages --}}
-    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
-        @if(session('success'))
-            <div data-alert-box class="flex items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-sm shadow-sm">
-                <span>{{ session('success') }}</span>
-                <button type="button" data-dismiss-alert class="text-emerald-600 hover:text-emerald-900 font-bold">&times;</button>
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div data-alert-box class="flex items-center justify-between gap-3 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-sm shadow-sm">
-                <span>{{ session('error') }}</span>
-                <button type="button" data-dismiss-alert class="text-red-600 hover:text-red-900 font-bold">&times;</button>
-            </div>
-        @endif
-
-        @if(session('info'))
-            <div data-alert-box class="flex items-center justify-between gap-3 bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-xl text-sm shadow-sm">
-                <span>{{ session('info') }}</span>
-                <button type="button" data-dismiss-alert class="text-blue-600 hover:text-blue-900 font-bold">&times;</button>
-            </div>
-        @endif
-
-        @if($errors->any())
-            <div data-alert-box class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-sm shadow-sm">
-                <div class="font-semibold mb-1">Periksa kembali isian Anda:</div>
-                <ul class="list-disc list-inside space-y-0.5">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-    </div>
+    <x-flash class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-4" />
 
     {{-- Page Content --}}
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">

@@ -118,6 +118,19 @@ article.bg-white {
     background-color: #d73211;
 }
 
+/* Modal Konfirmasi Berbasis <dialog> Native */
+dialog[data-confirm-modal] {
+    border: none;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+dialog[data-confirm-modal]::backdrop {
+    background-color: rgba(28, 25, 23, 0.55);
+    backdrop-filter: blur(2px);
+}
+
 /* Mode Cetak Khusus Laporan Penjualan Admin (Ctrl + P) */
 @media print {
     header,

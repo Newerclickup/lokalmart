@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="LokalMart">
+    <rect width="48" height="48" rx="12" fill="#d73211"/>
+    <path d="M14 18h20l-1.6 17.2a2 2 0 0 1-2 1.8H17.6a2 2 0 0 1-2-1.8L14 18Z" fill="#ffffff"/>
+    <path d="M19 18v-1.5a5 5 0 0 1 10 0V18" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24 31c-3.2 0-5.4-2-5.4-4.7 3 0 5.4 1.6 5.4 4.7Z" fill="#14b8a6"/>
+    <path d="M24.2 31c0-3.2 2-5.5 5-6 .2 3.2-2 6-5 6Z" fill="#5eead4"/>
+</svg>

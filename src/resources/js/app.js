@@ -26,7 +26,37 @@ document.addEventListener('DOMContentLoaded', () => {
     initPreventDoubleSubmit();
     initBackToTopButton();
     initStockLimitGuard();
+    initConfirmModals();
 });
+
+/**
+ * 6. Modal Konfirmasi Berbasis <dialog> Native
+ * Trigger: elemen dengan atribut data-confirm-open="id-dialog".
+ * Tutup: data-confirm-close di dalam dialog, tombol Esc, atau klik backdrop.
+ */
+function initConfirmModals() {
+    document.querySelectorAll('[data-confirm-open]').forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            const id = trigger.getAttribute('data-confirm-open');
+            const dialog = id ? document.getElementById(id) : null;
+
+            if (!dialog || typeof dialog.showModal !== 'function') return;
+
+            event.preventDefault();
+            dialog.showModal();
+        });
+    });
+
+    document.querySelectorAll('dialog[data-confirm-modal]').forEach((dialog) => {
+        dialog.querySelectorAll('[data-confirm-close]').forEach((btn) => {
+            btn.addEventListener('click', () => dialog.close());
+        });
+
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) dialog.close();
+        });
+    });
+}
 
 /**
  * 1. Live Preview Gambar Produk & Validasi Cepat Ukuran File (Maks 2MB)

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin Toko — LokalMart')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gray-100 text-gray-800 flex">
@@ -15,9 +16,13 @@
     <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 shrink-0">
         <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-lg bg-brand-500 text-white flex items-center justify-center font-extrabold">
-                    LM
-                </div>
+                <img
+                    src="{{ asset('images/logo-mark.svg') }}"
+                    alt="LokalMart"
+                    width="36"
+                    height="36"
+                    class="w-9 h-9 rounded-lg"
+                >
                 <div>
                     <div class="font-bold text-base leading-tight">LokalMart</div>
                     <div class="text-[11px] text-slate-400">Panel Admin Toko</div>
@@ -80,30 +85,7 @@
         </header>
 
         <main class="flex-1 p-4 sm:p-6 space-y-6">
-            @if(session('success'))
-                <div data-alert-box class="flex items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-sm">
-                    <span>{{ session('success') }}</span>
-                    <button type="button" data-dismiss-alert class="font-bold">&times;</button>
-                </div>
-            @endif
-
-            @if(session('error'))
-                <div data-alert-box class="flex items-center justify-between gap-3 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-sm">
-                    <span>{{ session('error') }}</span>
-                    <button type="button" data-dismiss-alert class="font-bold">&times;</button>
-                </div>
-            @endif
-
-            @if($errors->any())
-                <div data-alert-box class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-sm">
-                    <div class="font-semibold mb-1">Terjadi kesalahan input:</div>
-                    <ul class="list-disc list-inside space-y-0.5">
-                        @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+            <x-flash />
 
             @yield('content')
         </main>
