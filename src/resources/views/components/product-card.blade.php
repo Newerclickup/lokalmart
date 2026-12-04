@@ -7,28 +7,28 @@
 @php
     $compact = $variant === 'compact';
     $isOutOfStock = $product->stock < 1;
+    $lowStock = $product->stock > 0 && $product->stock <= 5;
+
+    $stockTone = $isOutOfStock
+        ? 'border-danger-200 bg-danger-50 text-danger-700'
+        : ($lowStock
+            ? 'border-warning-200 bg-warning-50 text-warning-800'
+            : 'border-success-200 bg-success-50 text-success-700');
+
+    $stockText = $isOutOfStock
+        ? 'Stok Habis'
+        : ($lowStock ? 'Sisa ' . $product->stock : 'Stok ' . $product->stock);
 @endphp
 
 <div class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition hover:border-primary-300 hover:shadow-md">
     <a href="{{ route('products.show', $product) }}" class="relative block aspect-square overflow-hidden bg-neutral-100">
         <img
             src="{{ $product->image_url }}"
-            alt="{{ $product->name }}"
+            alt="Foto produk {{ $product->name }}"
             loading="lazy"
-            class="h-full w-full object-cover transition duration-300 {{ $compact ? '' : 'group-hover:scale-105' }}"
+            decoding="async"
+            class="h-full w-full object-cover transition duration-300 {{ $isOutOfStock ? 'opacity-60' : '' }} {{ $compact ? '' : 'group-hover:scale-105' }}"
         >
-
-        @unless($compact)
-            @if($product->stock === 0)
-                <div class="absolute inset-0 flex items-center justify-center bg-black/50">
-                    <span class="rounded-full bg-danger-600 px-3 py-1 text-xs font-bold text-white">Stok Habis</span>
-                </div>
-            @elseif($product->stock <= 5)
-                <span class="absolute left-2 top-2 rounded-md bg-warning-700 px-2 py-0.5 text-[11px] font-bold text-white shadow">
-                    Sisa {{ $product->stock }}
-                </span>
-            @endif
-        @endunless
     </a>
 
     <div class="flex flex-1 flex-col p-3.5">
@@ -37,7 +37,7 @@
         </span>
         <a
             href="{{ route('products.show', $product) }}"
-            class="mt-1 font-bold text-neutral-900 transition hover:text-primary-700 {{ $compact ? 'line-clamp-1 text-sm' : 'line-clamp-2 text-sm' }}"
+            class="mt-1 line-clamp-2 text-sm font-bold text-neutral-900 transition hover:text-primary-700"
         >
             {{ $product->name }}
         </a>
@@ -46,11 +46,11 @@
             <div class="text-base font-extrabold text-primary-700 sm:text-lg">
                 {{ $product->formatted_price }}
             </div>
-            @unless($compact)
-                <div class="mt-1 flex items-center justify-between text-xs text-neutral-500">
-                    <span>Stok: {{ $product->stock }}</span>
-                </div>
-            @endunless
+            <div class="mt-2">
+                <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold {{ $stockTone }}">
+                    {{ $stockText }}
+                </span>
+            </div>
         </div>
     </div>
 
