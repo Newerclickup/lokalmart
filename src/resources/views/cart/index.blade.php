@@ -8,9 +8,7 @@
             <h1 class="text-2xl font-extrabold text-gray-900">Keranjang Belanja</h1>
             <p class="text-sm text-gray-500">Periksa kembali produk pilihan Anda sebelum melanjutkan ke checkout.</p>
         </div>
-        <a href="{{ route('home') }}" class="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-brand-700 hover:underline">
-            &larr; Lanjut Belanja
-        </a>
+        <x-button :href="route('home')" variant="secondary">Lanjut Belanja</x-button>
     </div>
 
     @if($cartItems->isEmpty())
@@ -28,49 +26,64 @@
                     @php
                         $product = $item->product;
                         $subtotal = $item->quantity * ($product?->price ?? 0);
+                        $maxQuantity = max(1, (int) $product->stock);
                     @endphp
-                    <div class="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:p-4">
-                        <a href="{{ route('products.show', $product) }}" class="h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
-                            <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="h-full w-full object-cover">
-                        </a>
-
-                        <div class="min-w-0 flex-1">
-                            <span class="block truncate text-[11px] font-semibold text-brand-700">{{ $product->category?->name }}</span>
-                            <a href="{{ route('products.show', $product) }}" class="block truncate font-bold text-gray-900 hover:text-brand-700">
-                                {{ $product->name }}
+                    <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                        <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+                            <a href="{{ route('products.show', $product) }}" class="h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-100 sm:h-24 sm:w-24">
+                                <img src="{{ $product->image_url }}" alt="Foto produk {{ $product->name }}" class="h-full w-full object-cover">
                             </a>
-                            <div class="mt-0.5 text-sm font-bold text-gray-700">{{ $product->formatted_price }}</div>
-                            <div class="mt-0.5 text-xs text-gray-500">Stok tersedia: {{ $product->stock }}</div>
-                        </div>
 
-                        <div class="flex w-full flex-col gap-3 sm:w-auto sm:min-w-[220px]">
-                            <div class="flex items-center justify-between gap-2 sm:justify-end">
-                                <form action="{{ route('cart.update', $item) }}" method="POST" class="flex items-center gap-2">
-                                    @csrf
-                                    @method('PATCH')
-                                    <input
-                                        type="number"
-                                        name="quantity"
-                                        value="{{ $item->quantity }}"
-                                        min="1"
-                                        max="{{ max(1, $product->stock) }}"
-                                        inputmode="numeric"
-                                        aria-label="Jumlah {{ $product->name }}"
-                                        class="min-h-[44px] w-16 rounded-lg border border-gray-300 px-2 text-center text-sm font-semibold outline-none focus:ring-2 focus:ring-brand-500"
-                                    >
-                                    <x-button type="submit" variant="secondary" size="md">Ubah</x-button>
-                                </form>
-
-                                <form action="{{ route('cart.destroy', $item) }}" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <x-button type="submit" variant="danger" size="md" aria-label="Hapus {{ $product->name }}">Hapus</x-button>
-                                </form>
+                            <div class="min-w-0 flex-1">
+                                <span class="block truncate text-[11px] font-semibold text-brand-700">{{ $product->category?->name }}</span>
+                                <a href="{{ route('products.show', $product) }}" class="mt-0.5 line-clamp-2 text-sm font-bold text-gray-900 hover:text-brand-700">
+                                    {{ $product->name }}
+                                </a>
+                                <div class="mt-1 text-sm font-bold text-gray-700">{{ $product->formatted_price }}</div>
+                                <div class="mt-0.5 text-xs text-gray-500">Stok tersedia: {{ $product->stock }}</div>
                             </div>
 
-                            <div class="flex items-center justify-between gap-2 rounded-lg bg-gray-50 px-3 py-2 sm:justify-end sm:bg-transparent sm:px-0 sm:py-0">
-                                <span class="text-xs text-gray-400">Subtotal</span>
-                                <span class="text-sm font-extrabold text-brand-700">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                            <div class="flex flex-col gap-3 sm:min-w-[220px]">
+                                <div class="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
+                                    <div class="flex items-center gap-2">
+                                        <form action="{{ route('cart.update', $item) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="quantity" value="{{ max(1, $item->quantity - 1) }}">
+                                            <x-button
+                                                type="submit"
+                                                variant="secondary"
+                                                :disabled="$item->quantity <= 1"
+                                                aria-label="Kurangi jumlah {{ $product->name }}"
+                                            >-</x-button>
+                                        </form>
+
+                                        <span class="min-w-[2rem] text-center text-sm font-extrabold text-gray-900">{{ $item->quantity }}</span>
+
+                                        <form action="{{ route('cart.update', $item) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="quantity" value="{{ min($maxQuantity, $item->quantity + 1) }}">
+                                            <x-button
+                                                type="submit"
+                                                variant="secondary"
+                                                :disabled="$item->quantity >= $maxQuantity"
+                                                aria-label="Tambah jumlah {{ $product->name }}"
+                                            >+</x-button>
+                                        </form>
+                                    </div>
+
+                                    <form action="{{ route('cart.destroy', $item) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <x-button type="submit" variant="danger" aria-label="Hapus {{ $product->name }}">Hapus</x-button>
+                                    </form>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-3 rounded-lg bg-gray-50 px-3 py-2 sm:bg-transparent sm:px-0 sm:py-0">
+                                    <span class="text-xs text-gray-500">Subtotal item</span>
+                                    <span class="text-sm font-extrabold text-brand-700">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                                </div>
                             </div>
                         </div>
                     </div>
