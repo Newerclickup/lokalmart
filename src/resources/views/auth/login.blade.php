@@ -44,7 +44,7 @@
             </label>
         </div>
 
-        <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm transition shadow-sm">
+        <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
             Masuk
         </button>
     </form>
