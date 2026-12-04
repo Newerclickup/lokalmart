@@ -3,7 +3,7 @@
 @section('title', $product->name . ' — LokalMart')
 
 @section('content')
-    <nav class="mb-4 flex min-w-0 flex-wrap items-center gap-2 text-xs text-gray-500 sm:text-sm">
+    <nav aria-label="Breadcrumb" class="mb-4 flex min-w-0 flex-wrap items-center gap-2 text-xs text-gray-500 sm:text-sm">
         <a href="{{ route('home') }}" class="hover:text-brand-600">Beranda</a>
         <span>/</span>
         @if($product->category)
@@ -19,7 +19,7 @@
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
             {{-- Gambar Produk --}}
             <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 border border-gray-200">
-                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
+                <img src="{{ $product->image_url }}" alt="Foto produk {{ $product->name }}" class="w-full h-full object-cover">
             </div>
 
             {{-- Informasi Produk --}}
