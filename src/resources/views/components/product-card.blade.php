@@ -24,9 +24,10 @@
     <a href="{{ route('products.show', $product) }}" class="relative block aspect-square overflow-hidden bg-neutral-100">
         <img
             src="{{ $product->image_url }}"
-            alt="Foto produk {{ $product->name }}"
+            alt="{{ $product->name }}"
             loading="lazy"
             decoding="async"
+            onerror="this.onerror=null;this.src='{{ \App\Models\Product::fallbackImageUrl() }}';"
             class="h-full w-full object-cover transition duration-300 {{ $isOutOfStock ? 'opacity-60' : '' }} {{ $compact ? '' : 'group-hover:scale-105' }}"
         >
     </a>
