@@ -9,8 +9,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col bg-gray-50 text-gray-800">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-brand-700 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2">
+        Lewati ke konten utama
+    </a>
+
     {{-- Sticky Marketplace Header --}}
-    <header class="sticky top-0 z-40 bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-md">
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-brand-600 to-brand-700 text-white shadow-md">
         {{-- Top info bar (desktop/tablet) --}}
         <div class="hidden border-b border-white/15 bg-brand-700/40 text-xs sm:block">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-4">
@@ -45,7 +49,7 @@
                     >
                     <div>
                         <span class="text-xl font-extrabold tracking-tight block leading-none">LokalMart</span>
-                        <span class="text-[11px] text-orange-100 font-medium">Marketplace UMKM</span>
+                        <span class="text-[11px] text-orange-50 font-medium">Marketplace UMKM</span>
                     </div>
                 </a>
 
@@ -54,16 +58,17 @@
                     @if(request('kategori'))
                         <input type="hidden" name="kategori" value="{{ request('kategori') }}">
                     @endif
-                    <div class="flex items-center bg-white rounded-lg p-1 shadow-sm focus-within:ring-2 focus-within:ring-orange-200">
+                    <div class="flex items-center bg-white rounded-lg p-1 shadow-sm focus-within:ring-2 focus-within:ring-brand-600">
                         <input
-                            type="text"
+                            type="search"
                             name="q"
                             value="{{ request('q') }}"
+                            aria-label="Cari produk"
                             placeholder="Cari kopi gayo, keripik tempe, batik, tas rotan..."
-                            class="w-full px-3 py-1.5 text-sm text-gray-800 placeholder-gray-400 bg-transparent focus:outline-none"
+                            class="w-full px-3 py-1.5 text-sm text-gray-800 placeholder-gray-500 bg-transparent focus:outline-none"
                         >
                         <button type="submit" aria-label="Cari produk" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-md text-sm font-semibold transition flex items-center gap-1.5 shrink-0">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
                             </svg>
                             <span class="hidden sm:inline">Cari</span>
@@ -88,7 +93,7 @@
                         <div class="hidden lg:flex items-center gap-2">
                             <div class="hidden xl:flex flex-col text-right leading-tight">
                                 <span class="text-xs font-semibold">{{ auth()->user()->name }}</span>
-                                <span class="text-[10px] text-orange-100">{{ auth()->user()->isAdmin() ? 'Admin Toko' : 'Pelanggan' }}</span>
+                                <span class="text-[10px] text-orange-50">{{ auth()->user()->isAdmin() ? 'Admin Toko' : 'Pelanggan' }}</span>
                             </div>
                             <form action="{{ route('logout') }}" method="POST">
                                 @csrf
@@ -105,7 +110,7 @@
                     <button
                         type="button"
                         id="customer-menu-toggle"
-                        class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 text-white transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                        class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 text-white transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700"
                         aria-label="Buka menu"
                         aria-controls="customer-mobile-menu"
                         aria-expanded="false"
@@ -168,7 +173,7 @@
     <x-flash class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-4" />
 
     {{-- Page Content --}}
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         @yield('content')
     </main>
 
