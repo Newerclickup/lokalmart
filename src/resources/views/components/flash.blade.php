@@ -33,7 +33,7 @@
             >
                 <span>{{ session($key) }}</span>
                 @if($dismissible)
-                    <button type="button" data-dismiss-alert class="shrink-0 font-bold opacity-70 transition hover:opacity-100" aria-label="Tutup notifikasi">
+                    <button type="button" data-dismiss-alert class="shrink-0 font-bold transition hover:opacity-75" aria-label="Tutup notifikasi">
                         &times;
                     </button>
                 @endif
@@ -42,13 +42,20 @@
     @endforeach
 
     @if($errors->any())
-        <div data-alert-box role="alert" class="rounded-xl border border-danger-200 bg-danger-50 px-4 py-3 text-sm text-danger-800 shadow-sm">
-            <div class="mb-1 font-semibold">Periksa kembali isian Anda:</div>
-            <ul class="list-inside list-disc space-y-0.5">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+        <div data-alert-box role="alert" class="flex items-start justify-between gap-3 rounded-xl border border-danger-200 bg-danger-50 px-4 py-3 text-sm text-danger-800 shadow-sm">
+            <div>
+                <div class="mb-1 font-semibold">Periksa kembali isian Anda:</div>
+                <ul class="list-inside list-disc space-y-0.5">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            @if($dismissible)
+                <button type="button" data-dismiss-alert class="shrink-0 font-bold transition hover:opacity-75" aria-label="Tutup notifikasi">
+                    &times;
+                </button>
+            @endif
         </div>
     @endif
 </div>
