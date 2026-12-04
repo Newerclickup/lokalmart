@@ -12,6 +12,8 @@
 <dialog
     id="{{ $id }}"
     data-confirm-modal
+    role="dialog"
+    aria-modal="true"
     aria-labelledby="{{ $id }}-title"
     @if($description) aria-describedby="{{ $id }}-description" @endif
     class="m-auto w-[calc(100%-2rem)] max-w-md"
