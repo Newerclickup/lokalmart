@@ -7,7 +7,6 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
@@ -175,19 +174,25 @@ class DatabaseSeeder extends Seeder
             ],
         ];
 
-        foreach ($productsData as $index => $item) {
-            $slug = Str::slug($item['name']);
-            $imagePath = 'products/seed-' . $slug . '.svg';
-            $catInfo = $categories[$item['category']];
+        $productImages = [
+            'kopi-arabika-gayo-sangrai-250g' => 'kopi-arabika-gayo-sangral.jpg',
+            'wedang-jahe-merah-instan-200g' => 'wedang-jahe-merah-instan.jpg',
+            'teh-hijau-pegunungan-kemuning-100g' => 'teh-hijau-kemuning.jpg',
+            'keripik-tempe-sagu-renyah-250g' => 'keripik-tempe-sagu.jpg',
+            'sambal-roa-asap-manado-180g' => 'sambal-roa-manado.jpg',
+            'kacang-mete-panggang-madu-wonogiri-250g' => 'kacang-mete-wonogiri.jpg',
+            'kemeja-batik-cap-motif-parang' => 'kemeja-batik-parang.jpg',
+            'syal-tenun-ikat-troso-jepara' => 'syal-tenun-troso.jpg',
+            'tas-selempang-rotan-anyaman-bali' => 'tas-rotan-bali.jpg',
+            'set-cangkir-bambu-ukir-alami-2-pcs' => 'cangkir-bambu-ukir.jpg',
+            'sabun-mandi-herbal-sereh-madu-100g' => 'sabun-herbal-sereh-madu.jpg',
+            'lulur-tradisional-bengkoang-kunyit-200g' => 'lulur-bengkoang-kunyit.jpg',
+        ];
 
-            $this->generatePlaceholderSvg(
-                $imagePath,
-                $item['name'],
-                $item['category'],
-                $item['price'],
-                $catInfo['color'],
-                $index + 1
-            );
+        foreach ($productsData as $item) {
+            $slug = Str::slug($item['name']);
+            $catInfo = $categories[$item['category']];
+            $imageFile = $productImages[$slug] ?? null;
 
             Product::updateOrCreate(
                 ['slug' => $slug],
@@ -197,55 +202,9 @@ class DatabaseSeeder extends Seeder
                     'description' => $item['description'],
                     'price' => $item['price'],
                     'stock' => $item['stock'],
-                    'image_path' => $imagePath,
+                    'image_path' => $imageFile ? 'images/products/' . $imageFile : null,
                 ]
             );
         }
-    }
-
-    private function generatePlaceholderSvg(
-        string $path,
-        string $productName,
-        string $categoryName,
-        int $price,
-        array $palette,
-        int $num
-    ): void {
-        [$darkColor, $bgColor, $accentColor] = $palette;
-
-        $escapedCat = htmlspecialchars($categoryName, ENT_XML1 | ENT_QUOTES, 'UTF-8');
-        $wrappedLines = explode("\n", wordwrap($productName, 22, "\n", true));
-        $line1 = htmlspecialchars($wrappedLines[0] ?? '', ENT_XML1 | ENT_QUOTES, 'UTF-8');
-        $line2 = htmlspecialchars($wrappedLines[1] ?? '', ENT_XML1 | ENT_QUOTES, 'UTF-8');
-        $priceText = 'Rp ' . number_format($price, 0, ',', '.');
-
-        $svg = <<<SVG
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-  <defs>
-    <linearGradient id="bg{$num}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{$bgColor}"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-  </defs>
-  <rect width="600" height="600" fill="url(#bg{$num})"/>
-  <circle cx="520" cy="80" r="110" fill="{$accentColor}" fill-opacity="0.12"/>
-  <circle cx="80" cy="520" r="130" fill="{$accentColor}" fill-opacity="0.10"/>
-  <rect x="44" y="44" width="512" height="512" rx="32" fill="#ffffff" fill-opacity="0.82" stroke="{$accentColor}" stroke-opacity="0.25" stroke-width="3"/>
-  <rect x="78" y="84" width="220" height="38" rx="19" fill="{$accentColor}"/>
-  <text x="188" y="109" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">{$escapedCat}</text>
-  <g transform="translate(220, 175)">
-    <rect x="0" y="0" width="160" height="160" rx="28" fill="{$bgColor}" stroke="{$accentColor}" stroke-width="4"/>
-    <path d="M46 66 L114 66 L106 122 L54 122 Z" fill="{$accentColor}" fill-opacity="0.22" stroke="{$darkColor}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M64 66 C64 46, 96 46, 96 66" fill="none" stroke="{$darkColor}" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="80" cy="94" r="10" fill="{$accentColor}"/>
-  </g>
-  <text x="300" y="395" text-anchor="middle" fill="#1f2937" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800">{$line1}</text>
-  <text x="300" y="432" text-anchor="middle" fill="#1f2937" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800">{$line2}</text>
-  <rect x="170" y="468" width="260" height="50" rx="25" fill="{$darkColor}"/>
-  <text x="300" y="500" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">{$priceText}</text>
-</svg>
-SVG;
-
-        Storage::disk('public')->put($path, $svg);
     }
 }
