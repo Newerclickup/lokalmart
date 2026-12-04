@@ -60,13 +60,24 @@
                 <section class="space-y-3">
                     <h3 class="text-xs font-bold uppercase tracking-wide text-gray-500">Daftar Item</h3>
                     @foreach($cartItems as $item)
-                        <div class="flex items-start justify-between gap-3 text-sm">
-                            <div class="min-w-0">
-                                <div class="line-clamp-2 font-semibold text-gray-900">{{ $item->product->name }}</div>
-                                <div class="text-xs text-gray-500">{{ $item->quantity }} x {{ $item->product->formatted_price }}</div>
+                        @php $product = $item->product; @endphp
+                        <div class="flex items-start gap-3 text-sm">
+                            <div class="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
+                                <img
+                                    src="{{ $product->image_url }}"
+                                    alt="{{ $product->name }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                    onerror="this.onerror=null;this.src='{{ \App\Models\Product::fallbackImageUrl() }}';"
+                                    class="h-full w-full object-cover"
+                                >
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="line-clamp-2 font-semibold text-gray-900">{{ $product->name }}</div>
+                                <div class="text-xs text-gray-500">{{ $item->quantity }} x {{ $product->formatted_price }}</div>
                             </div>
                             <div class="shrink-0 font-bold text-gray-900">
-                                Rp {{ number_format($item->quantity * $item->product->price, 0, ',', '.') }}
+                                Rp {{ number_format($item->quantity * $product->price, 0, ',', '.') }}
                             </div>
                         </div>
                     @endforeach
