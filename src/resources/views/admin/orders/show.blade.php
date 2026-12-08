@@ -21,9 +21,7 @@
                         <div class="text-xs text-gray-500">{{ $order->user?->email }}</div>
                     </div>
                     <div class="text-right">
-                        <span class="px-3 py-1 rounded-full text-xs font-bold border {{ $order->status_badge_class }}">
-                            {{ $order->status_label }}
-                        </span>
+                        <x-order-status-badge :status="$order->status" :label="$order->status_label" />
                         <div class="text-xs text-gray-500 mt-1">{{ $order->payment_status_label }}</div>
                     </div>
                 </div>
@@ -53,10 +51,10 @@
                     <table class="w-full text-sm text-left">
                         <thead class="bg-gray-50 text-xs uppercase text-gray-500">
                             <tr>
-                                <th class="px-5 py-3">Produk</th>
-                                <th class="px-5 py-3 text-right">Harga</th>
-                                <th class="px-5 py-3 text-center">Qty</th>
-                                <th class="px-5 py-3 text-right">Subtotal</th>
+                                <th scope="col" class="px-5 py-3">Produk</th>
+                                <th scope="col" class="px-5 py-3 text-right">Harga</th>
+                                <th scope="col" class="px-5 py-3 text-center">Qty</th>
+                                <th scope="col" class="px-5 py-3 text-right">Subtotal</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -112,9 +110,9 @@
                             Jika status diubah menjadi <strong>Dibatalkan</strong>, stok seluruh item pada pesanan ini akan otomatis dikembalikan.
                         </div>
 
-                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold transition shadow-sm">
+                        <x-button type="submit" class="w-full">
                             Perbarui Status
-                        </button>
+                        </x-button>
                     </form>
                 @endif
             </div>

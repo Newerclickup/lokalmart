@@ -46,12 +46,34 @@ class Product extends Model
 
     public function getImageUrlAttribute(): string
     {
-        if ($this->image_path) {
-            return asset('storage/' . ltrim($this->image_path, '/'));
+        if (! $this->image_path) {
+            return self::fallbackImageUrl();
         }
 
+        $path = ltrim($this->image_path, '/');
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, 'data:')) {
+            return $this->image_path;
+        }
+
+        if (str_starts_with($path, 'images/')) {
+            return asset($path);
+        }
+
+        return asset('storage/' . $path);
+    }
+
+    public static function fallbackImageUrl(): string
+    {
         return 'data:image/svg+xml;utf8,' . rawurlencode(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#fff5f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ee4d2d" font-family="sans-serif" font-size="20" font-weight="bold">LokalMart</text></svg>'
+            '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">'
+            . '<rect width="400" height="400" fill="#fff5f0"/>'
+            . '<g fill="none" stroke="#d73211" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">'
+            . '<path d="M128 150h144l-10 126a16 16 0 0 1-16 14H154a16 16 0 0 1-16-14l-10-126Z"/>'
+            . '<path d="M168 170v-24a32 32 0 0 1 64 0v24"/>'
+            . '</g>'
+            . '<text x="200" y="334" text-anchor="middle" fill="#b3240a" font-family="Arial,sans-serif" font-size="22" font-weight="700">LokalMart</text>'
+            . '</svg>'
         );
     }
 
@@ -62,6 +84,12 @@ class Product extends Model
 
     public function isSeederImage(): bool
     {
-        return $this->image_path !== null && str_starts_with($this->image_path, 'products/seed-');
+        if ($this->image_path === null) {
+            return false;
+        }
+
+        $path = ltrim($this->image_path, '/');
+
+        return str_starts_with($path, 'products/seed-') || str_starts_with($path, 'images/products/');
     }
 }
