@@ -1,0 +1,9 @@
+
+services:
+  app:
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: "http://localhost:8080"
+      APP_KEY: "base64:8bZoqtMjqkmQmtAEwK3BXa8o+xvadaCDxCElS9NfOM4="
