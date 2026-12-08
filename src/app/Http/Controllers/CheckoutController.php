@@ -24,9 +24,16 @@ class CheckoutController extends Controller
 
         $totalPrice = $cartItems->sum(fn (CartItem $item) => $item->quantity * ($item->product?->price ?? 0));
 
+        $user = Auth::user();
+        $defaultAddress = collect([$user->address, $user->city, $user->postal_code])
+            ->filter()
+            ->implode(', ');
+
         return view('checkout.index', [
             'cartItems' => $cartItems,
             'totalPrice' => $totalPrice,
+            'defaultAddress' => $defaultAddress,
+            'hasProfileAddress' => filled($user->address),
         ]);
     }
 

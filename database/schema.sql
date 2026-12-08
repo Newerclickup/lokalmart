@@ -1,4 +1,4 @@
--- Ringkasan Skema Relasional 6 Tabel Utama LokalMart (MySQL 8.0)
+-- Ringkasan Skema Relasional 7 Tabel Utama LokalMart (MySQL 8.0)
 -- Implementasi aktif dikelola oleh Laravel Migrations di src/database/migrations/
 
 CREATE TABLE users (
@@ -7,6 +7,10 @@ CREATE TABLE users (
     email VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     role ENUM('admin', 'customer') NOT NULL DEFAULT 'customer',
+    phone VARCHAR(20) NULL,
+    address TEXT NULL,
+    city VARCHAR(100) NULL,
+    postal_code VARCHAR(10) NULL,
     created_at TIMESTAMP NULL,
     updated_at TIMESTAMP NULL
 );
@@ -73,4 +77,19 @@ CREATE TABLE order_items (
     updated_at TIMESTAMP NULL,
     CONSTRAINT fk_order_items_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
     CONSTRAINT fk_order_items_product FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+CREATE TABLE activity_logs (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    subject_type VARCHAR(255) NOT NULL,
+    subject_id BIGINT UNSIGNED NOT NULL,
+    action VARCHAR(50) NOT NULL,
+    old_value TEXT NULL,
+    new_value TEXT NULL,
+    user_id BIGINT UNSIGNED NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY idx_activity_subject (subject_type, subject_id),
+    KEY idx_activity_created (created_at),
+    CONSTRAINT fk_activity_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 );

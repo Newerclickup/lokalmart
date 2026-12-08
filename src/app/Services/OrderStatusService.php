@@ -130,7 +130,7 @@ class OrderStatusService
 
         foreach ($lockedOrder->items as $item) {
             if ($product = $products->get($item->product_id)) {
-                $product->increment('stock', $item->quantity);
+                $product->update(['stock' => $product->stock + $item->quantity]);
             }
         }
 

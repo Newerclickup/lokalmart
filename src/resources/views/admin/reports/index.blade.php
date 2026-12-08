@@ -10,19 +10,30 @@
     @endphp
 
     <form action="{{ route('admin.reports.index') }}" method="GET" class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
             <x-input type="date" name="dari" label="Dari Tanggal" :value="old('dari', $fromDate)" />
             <x-input type="date" name="sampai" label="Sampai Tanggal" :value="old('sampai', $toDate)" />
+            <x-select name="product_id" label="Filter Produk" placeholder="Semua Produk" :selected="$productId">
+                <option value="">Semua Produk</option>
+                @foreach($products as $product)
+                    <option value="{{ $product->id }}" @selected((string) old('product_id', $productId) === (string) $product->id)>{{ $product->name }}</option>
+                @endforeach
+            </x-select>
 
             <div class="flex flex-col gap-2 sm:flex-row">
-                <x-button type="submit" class="w-full sm:w-auto">Tampilkan Laporan</x-button>
+                <x-button type="submit" class="w-full sm:w-auto">Tampilkan</x-button>
                 <x-button :href="route('admin.reports.index')" variant="secondary" class="w-full sm:w-auto">Reset</x-button>
             </div>
         </div>
 
-        <p class="mt-3 text-xs text-gray-500">
-            Default menampilkan awal bulan sampai hari ini. Hanya transaksi lunas (simulasi) dan tidak dibatalkan yang dihitung.
-        </p>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-gray-500">
+                Default menampilkan awal bulan sampai hari ini. Hanya transaksi lunas (simulasi) dan tidak dibatalkan yang dihitung.
+            </p>
+            <x-button :href="route('admin.reports.export', request()->only(['dari', 'sampai', 'product_id']))" variant="secondary" size="sm" class="whitespace-nowrap">
+                Ekspor CSV
+            </x-button>
+        </div>
     </form>
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">

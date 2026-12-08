@@ -60,6 +60,11 @@
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.reports.*') ? 'bg-primary-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <span>Laporan Penjualan</span>
             </a>
+            <a href="{{ route('admin.logs.index') }}"
+               @if(request()->routeIs('admin.logs.*')) aria-current="page" @endif
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.logs.*') ? 'bg-primary-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                <span>Log Aktivitas</span>
+            </a>
         </nav>
 
         <div class="space-y-2 border-t border-slate-800 p-4">

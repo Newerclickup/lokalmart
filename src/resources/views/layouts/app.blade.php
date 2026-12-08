@@ -27,6 +27,7 @@
                             </a>
                         @endif
                         <a href="{{ route('orders.index') }}" class="hover:underline hidden sm:inline">Pesanan Saya</a>
+                        <a href="{{ route('profile.edit') }}" class="hover:underline hidden sm:inline">Profil</a>
                     @else
                         <a href="{{ route('login') }}" class="hover:underline">Masuk</a>
                         <a href="{{ route('register') }}" class="hover:underline font-medium">Daftar</a>
@@ -146,6 +147,9 @@
                     <a href="{{ route('orders.index') }}" class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold transition hover:bg-primary-50 hover:text-primary-700">
                         <span>Pesanan Saya</span>
                     </a>
+                    <a href="{{ route('profile.edit') }}" class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold transition hover:bg-primary-50 hover:text-primary-700">
+                        <span>Profil &amp; Alamat</span>
+                    </a>
                     @if(auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold transition hover:bg-primary-50 hover:text-primary-700">
                             <span>Panel Admin Toko</span>
@@ -205,6 +209,7 @@
                     <ul class="mt-3 space-y-2 text-sm">
                         @auth
                             <li><a href="{{ route('orders.index') }}" class="text-neutral-600 transition hover:text-primary-700">Riwayat Pesanan</a></li>
+                            <li><a href="{{ route('profile.edit') }}" class="text-neutral-600 transition hover:text-primary-700">Profil &amp; Alamat</a></li>
                             @if(auth()->user()->isAdmin())
                                 <li><a href="{{ route('admin.dashboard') }}" class="text-neutral-600 transition hover:text-primary-700">Panel Admin Toko</a></li>
                             @endif

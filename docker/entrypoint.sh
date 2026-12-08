@@ -31,4 +31,7 @@ if [ -L /var/www/html/public/storage ] || [ -e /var/www/html/public/storage ]; t
 fi
 php artisan storage:link --no-interaction
 
+# Run database migrations
+php artisan migrate --force --no-interaction
+
 exec apache2-foreground
