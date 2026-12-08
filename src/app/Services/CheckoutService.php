@@ -96,8 +96,8 @@ class CheckoutService
                     'subtotal' => $item['subtotal'],
                 ]);
 
-                // Kurangi stok secara langsung saat order berhasil dibuat (Opsi A)
-                $item['product']->decrement('stock', $item['quantity']);
+                // Kurangi stok saat order dibuat; pakai update() agar observer log stok tercatat
+                $item['product']->update(['stock' => $item['product']->stock - $item['quantity']]);
             }
 
             CartItem::where('user_id', $user->id)->delete();

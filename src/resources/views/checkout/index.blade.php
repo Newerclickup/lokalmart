@@ -34,7 +34,14 @@
                         autocomplete="street-address"
                         placeholder="Contoh: Jl. Merdeka Fiktif No. 45, Kel. Sukamaju, Kec. Coblong, Kota Bandung, Jawa Barat 40132"
                         class="min-h-[120px] w-full resize-y rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500"
-                    >{{ old('shipping_address') }}</textarea>
+                    >{{ old('shipping_address', $defaultAddress) }}</textarea>
+                    @unless($hasProfileAddress)
+                        <p class="mt-1 text-xs text-gray-500">
+                            Belum ada alamat tersimpan.
+                            <a href="{{ route('profile.edit') }}" class="font-semibold text-brand-700 hover:underline">Simpan alamat di profil</a>
+                            agar otomatis terisi saat checkout.
+                        </p>
+                    @endunless
                 </div>
 
                 <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800">
@@ -92,7 +99,7 @@
                         data-checkout-address-preview
                         data-placeholder="Alamat diisi pada formulir pengiriman."
                         class="mt-1 break-words text-sm text-gray-600"
-                    >{{ old('shipping_address') ?: 'Alamat diisi pada formulir pengiriman.' }}</p>
+                    >{{ old('shipping_address', $defaultAddress) ?: 'Alamat diisi pada formulir pengiriman.' }}</p>
                 </section>
 
                 <section class="space-y-2">
