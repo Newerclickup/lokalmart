@@ -19,9 +19,6 @@
                     @endif
                 </div>
             </div>
-            @if(request()->filled('q'))
-                <p class="mt-2 text-xs font-medium text-amber-700">Pencarian kategori belum didukung backend; daftar belum difilter.</p>
-            @endif
         </form>
 
         <x-button :href="route('admin.categories.create')" class="w-full shrink-0 sm:w-auto">+ Tambah Kategori</x-button>
