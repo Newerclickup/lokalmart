@@ -32,3 +32,6 @@ src/storage/app/public/products/*
 Thumbs.db
 .idea/
 .vscode/
+
+# Database backups
+database/backups/*.sql
