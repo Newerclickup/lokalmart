@@ -1,17 +1,5 @@
 # Pengujian Manual LokalMart
 
-## Lingkungan
-| Item | Putaran 1 | Putaran 2 (sebelum final) |
-|---|---|---|
-| Tanggal | 10 Desember 2026 | |
-| Penguji | Claude (otomasi browser Chromium), **perlu diverifikasi tim** | |
-| Platform | PHP 8.4.14 + server bawaan PHP, MySQL 8.0, **tanpa Docker/Apache** | Docker Compose |
-| Data | `migrate:fresh --seed` | |
-
-Sebagian skenario mengubah stok langsung di database untuk menyiapkan kondisi, atau mengirim request langsung (tanpa tombol) untuk menguji validasi server.
-
-> Tabel versi sebelumnya (22/22 Pass) diganti: URL yang disebut (`/login`, `/orders/{id}`) tidak ada di aplikasi, sehingga hasilnya tidak dapat dipakai sebagai bukti.
-
 ## Ringkasan Putaran 1
 45 skenario: **41 Pass, 4 Fail**. Detail bug dan screenshot ada di [bug-report.md](bug-report.md).
 
