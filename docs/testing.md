@@ -1,90 +1,65 @@
-# Gap Analysis LokalMart
+# Pengujian Manual LokalMart
 
-## 1. Tujuan
-
-Dokumen ini membandingkan fitur wajib dan aturan bisnis pada tugas Proyek LokalMart dengan kondisi yang tercantum pada source code serta dokumentasi proyek. Hasilnya digunakan sebagai dasar pembagian pekerjaan, pembuatan issue, dan pemeriksaan sebelum aplikasi dinyatakan siap.
-
-## 2. Ruang Lingkup dan Dasar Pemeriksaan
-
-Pemeriksaan mengacu pada berkas dan struktur proyek yang disebutkan dalam dokumen proyek, yaitu:
-
-- `README.md`
-- `src/routes/web.php`
-- `docs/erd.md`
-- `docs/testing.md`
-- struktur modul aplikasi pada folder `src`
-
-**Catatan status:**
-
-- **Ada**: fitur atau dukungan implementasinya ditemukan pada source code/dokumentasi yang diperiksa.
-- **Sebagian**: fitur sudah memiliki sebagian implementasi atau dokumentasi, tetapi masih ada bagian yang harus dilengkapi atau diverifikasi.
-- **Belum**: fitur atau dokumen yang dimaksud belum ditemukan pada berkas yang diperiksa.
-
-Status **Ada** tidak otomatis berarti fitur sudah lulus pengujian browser. Hasil uji manual tetap harus dicatat pada `docs/testing.md`.
-
-## 3. Tabel Gap Analysis Fitur
-
-| No. | Fitur/Kebutuhan | Kondisi pada Proyek | Status | Penanggung Jawab | Gap / Tindak Lanjut |
-|---:|---|---|---|---|---|
-| 1 | Login, register, dan logout | Route masuk, daftar, dan keluar ditemukan. README juga menjelaskan akun demo admin dan pelanggan. | Ada | Tim Backend + Frontend | Uji pendaftaran, login dengan data benar dan salah, logout, serta akses halaman setelah logout. |
-| 2 | Hak akses admin dan pelanggan | Route panel admin menggunakan middleware `auth` dan `admin`. | Ada | Tim Backend | Uji bahwa pelanggan tidak dapat membuka halaman `/admin/*` dan admin dapat mengakses panel admin. |
-| 3 | Katalog dan detail produk | Terdapat halaman katalog publik pada route `/` dan detail produk pada `/produk/{product:slug}`. | Ada | Tim Backend + Frontend | Uji katalog, detail produk, produk yang tidak ditemukan, dan kondisi ketika belum ada produk. |
-| 4 | Pencarian, filter, dan pengurutan produk | README menyebut pencarian, filter kategori, rentang harga, dan pengurutan produk. | Sebagian | Tim Backend + Frontend | Verifikasi masing-masing fungsi melalui browser. Periksa apakah pencarian, filter, dan pengurutan dapat digunakan bersamaan apabila memang didukung. |
-| 5 | CRUD kategori | Admin memiliki resource route kategori. | Ada | Tim Backend + Frontend | Uji tambah, lihat daftar, ubah, dan hapus kategori. Periksa validasi nama/slug dan perilaku saat kategori masih digunakan produk. |
-| 6 | CRUD produk dan unggah gambar | Admin memiliki resource route produk serta route khusus pembaruan stok. README menyebut unggah gambar produk. | Ada | Tim Backend + Frontend | Uji tambah, lihat, ubah, hapus, pembaruan stok, validasi harga/stok, dan unggah gambar sesuai batas format serta ukuran aplikasi. |
-| 7 | Keranjang belanja | Terdapat route untuk melihat, menambah, mengubah jumlah, dan menghapus item keranjang bagi pengguna yang login. | Ada | Tim Backend + Frontend | Uji seluruh operasi keranjang, jumlah barang, stok yang tidak mencukupi, dan kepemilikan item keranjang. |
-| 8 | Checkout | Terdapat route untuk menampilkan dan memproses checkout. README menyebut proses checkout transaksional dengan penguncian stok (`lockForUpdate`). | Ada | Tim Backend | Uji checkout berhasil, keranjang kosong, stok tidak mencukupi, dan konsistensi stok setelah transaksi. Pastikan total pesanan dihitung di backend. |
-| 9 | Pembayaran simulasi | Terdapat route pembayaran dan proses simulasi pembayaran untuk pesanan pelanggan. README menyebut pembayaran bersifat simulasi. | Ada | Tim Backend + Frontend | Uji pembayaran untuk pesanan yang memenuhi syarat. Pastikan dokumentasi tidak menyatakan adanya payment gateway atau transaksi uang sungguhan. |
-| 10 | Riwayat dan detail pesanan pelanggan | Terdapat route daftar pesanan, detail pesanan, dan pembayaran pada bagian `/pesanan-saya`. | Ada | Tim Backend + Frontend | Uji daftar dan detail pesanan serta pastikan pelanggan hanya dapat melihat pesanan miliknya sendiri. |
-| 11 | Pembatalan pesanan | Terdapat route pembatalan pesanan pelanggan. README menyebut pembatalan dapat mengembalikan stok. | Ada | Tim Backend | Uji pembatalan pada status yang diizinkan dan pastikan stok diperbarui. Uji penolakan pembatalan pada status yang tidak diizinkan. |
-| 12 | Pengelolaan pesanan oleh admin | Admin memiliki route daftar pesanan, detail pesanan, dan pembaruan status. README menyebut pengelolaan status menggunakan state machine. | Ada | Tim Backend + Frontend | Uji perubahan status yang valid dan tidak valid serta pastikan perubahan tersimpan dengan benar. |
-| 13 | Dashboard admin | Terdapat route `/admin/dashboard`. README menyebut ringkasan omzet dan stok menipis. | Ada | Tim Backend + Frontend | Cocokkan angka ringkasan dengan data pesanan dan stok. Periksa tampilan ketika belum ada transaksi. |
-| 14 | Laporan penjualan | Terdapat route `/admin/reports` dan modul laporan admin. | Ada | Tim Backend + Frontend | Cocokkan angka laporan dengan data pesanan/transaksi. Periksa filter periode apabila tersedia pada antarmuka. |
-| 15 | Basis data dan relasi antartabel | `docs/erd.md` yang diperiksa menyebut enam tabel utama: `users`, `categories`, `products`, `cart_items`, `orders`, dan `order_items`. Dokumen ERD juga masih disebut sebagai placeholder. | Sebagian | A3 bersama A1 dan A5 | Periksa seluruh migration/schema aktual. Cocokkan jumlah tabel dengan ketentuan proyek (7 tabel), lalu lengkapi diagram, atribut, tipe data, primary key, foreign key, dan kardinalitas. Jangan menetapkan tabel ketujuh sebelum memeriksa migration. |
-| 16 | Dokumen pengujian fungsional | `docs/testing.md` yang diperiksa baru berisi empat skenario utama dan menyebut automated test dapat ditambahkan kemudian. | Sebagian | A3 (QA) bersama tim pengembang | Tambahkan minimal 20 skenario sesuai instruksi, isi hasil aktual setelah pengujian, dan sertakan bukti untuk pengujian yang gagal atau perlu diperbaiki. |
-| 17 | Keamanan akses dan data antar-pelanggan | README menyebut perlindungan anti-IDOR dengan respons `403`, middleware admin, dan CSRF. | Sebagian | Tim Backend; A3 melakukan pengujian | Uji pelanggan membuka pesanan pelanggan lain, pelanggan membuka panel admin, dan permintaan tanpa autentikasi. Catat hasil aktual; jangan menyatakan aman hanya berdasarkan keterangan README. |
-| 18 | Tampilan responsif | Antarmuka menggunakan Blade dan Tailwind CSS, tetapi responsivitas tiap halaman belum dibuktikan dari berkas yang diperiksa. | Sebagian | Tim Frontend; A3 melakukan pemeriksaan | Periksa halaman utama, detail produk, keranjang, checkout, login/register, dashboard, dan tabel admin pada ukuran desktop serta ponsel. |
-| 19 | Menjalankan aplikasi dengan Docker | README menyediakan langkah menjalankan aplikasi melalui Docker Compose dan URL lokal `http://localhost:8080`. | Sebagian | Tim Backend/Deployment | Jalankan ulang sesuai petunjuk dan pastikan container, koneksi database, migration, seeder, serta aplikasi berjalan. Dokumentasikan bila ada langkah yang masih perlu diperbaiki. |
-| 20 | Panduan pengguna | Pada berkas yang diperiksa belum ditemukan panduan yang menjelaskan alur admin dan pelanggan dari awal sampai selesai. | Belum | A3 bersama tim pengembang | Buat `docs/panduan-pengguna.md` untuk admin dan pelanggan. Gunakan langkah yang sesuai dengan tampilan aplikasi yang benar-benar tersedia. |
-
-## 4. Pemeriksaan Aturan Bisnis
-
-| No. | Aturan Bisnis | Kondisi/Bukti pada Proyek | Status | Penanggung Jawab | Tindak Lanjut |
-|---:|---|---|---|---|---|
-| 1 | Jumlah produk yang dibeli tidak boleh melebihi stok tersedia. | README menyebut checkout menggunakan transaksi dan penguncian stok (`lockForUpdate`). | Ada | Tim Backend; A3 melakukan pengujian | Uji pembelian dengan jumlah sama dengan stok, melebihi stok, dan ketika stok berubah. Pastikan tidak terjadi stok minus. |
-| 2 | Total pembayaran/pesanan dihitung oleh backend, bukan mempercayai nilai total dari browser. | Dokumen yang diperiksa belum memberikan bukti rinci mengenai validasi total di backend. | Sebagian | Tim Backend; A3 melakukan pengujian | Periksa proses checkout dan nilai total yang disimpan. Pastikan perubahan nilai dari sisi browser tidak mengubah total yang ditetapkan server. |
-| 3 | Pelanggan hanya dapat melihat dan mengelola pesanan miliknya sendiri. | README menyebut perlindungan anti-IDOR; route pesanan berada pada area pelanggan yang login. | Sebagian | Tim Backend; A3 melakukan pengujian | Uji akses detail pesanan milik akun pelanggan lain dan catat hasil aktual. |
-| 4 | Halaman admin hanya dapat diakses oleh admin yang sudah login. | Route panel admin menggunakan middleware `auth` dan `admin`. | Ada | Tim Backend; A3 melakukan pengujian | Uji akses sebagai tamu, pelanggan, dan admin. |
-| 5 | Pembayaran pada aplikasi merupakan simulasi. | Route dan proses pembayaran simulasi ditemukan; README menyebut pembayaran bersifat simulasi. | Ada | Tim Backend + Frontend | Pastikan tampilan dan panduan menjelaskan bahwa pembayaran bukan transaksi uang sungguhan. |
-| 6 | Perubahan status pesanan harus mengikuti alur/status yang diizinkan sistem. | README menyebut pengelolaan status menggunakan state machine. | Sebagian | Tim Backend; A3 melakukan pengujian | Uji transisi status yang valid dan tidak valid. Catat status awal, tindakan, serta hasil akhirnya. |
-| 7 | Pembatalan pesanan mengikuti batas status yang diizinkan dan stok dikembalikan sesuai aturan. | README menyebut pembatalan dapat mengembalikan stok. | Sebagian | Tim Backend; A3 melakukan pengujian | Uji pembatalan pada beberapa status dan pastikan pengembalian stok tidak terjadi lebih dari satu kali. |
-
-## 5. Ringkasan Hasil
-
-Berdasarkan source code dan dokumentasi yang diperiksa, LokalMart telah memiliki struktur fitur utama marketplace, yaitu autentikasi, pemisahan akses admin dan pelanggan, katalog produk, pengelolaan kategori dan produk, keranjang, checkout, pembayaran simulasi, pengelolaan pesanan, dashboard, dan laporan penjualan.
-
-Bagian yang masih perlu dilengkapi atau dibuktikan adalah pencarian/filter/pengurutan, detail struktur database, kelengkapan test case, keamanan akses data antar-pelanggan, responsivitas halaman, dan pengujian ulang prosedur Docker. Panduan pengguna belum ditemukan pada berkas yang diperiksa.
-
-Pemeriksaan aturan bisnis juga menunjukkan bahwa beberapa aturan sudah disebutkan dalam dokumentasi proyek, tetapi tetap perlu dibuktikan melalui pengujian manual, terutama perhitungan total di backend, pembatasan akses pesanan antar-pelanggan, transisi status, dan pengembalian stok ketika pesanan dibatalkan.
-
-## 6. Prioritas Tindak Lanjut
-
-| Prioritas | Pekerjaan | Alasan |
+## Lingkungan
+| Item | Putaran 1 | Putaran 2 (sebelum final) |
 |---|---|---|
-| Tinggi | Uji alur pelanggan: katalog, keranjang, checkout, pembayaran, dan pesanan | Alur tersebut merupakan fungsi inti marketplace. |
-| Tinggi | Uji role admin/pelanggan dan akses pesanan antar-pelanggan | Memastikan pengguna hanya dapat mengakses fitur dan data sesuai haknya. |
-| Tinggi | Lengkapi minimal 20 test case dan catat hasil aktual | Menjadi bukti bahwa fitur telah diuji, bukan hanya tercantum pada source code. |
-| Tinggi | Verifikasi perhitungan total di backend dan validasi stok | Mencegah nilai transaksi yang tidak sesuai dan pembelian melebihi stok. |
-| Sedang | Cocokkan ERD dengan seluruh migration dan lengkapi kamus data | Memastikan dokumentasi database sesuai struktur aktual serta ketentuan 7 tabel. |
-| Sedang | Buat panduan pengguna admin dan pelanggan | Membantu pengguna memahami cara menggunakan aplikasi. |
-| Sedang | Uji responsivitas dan ulangi langkah deployment Docker | Memastikan aplikasi nyaman digunakan dan dapat dijalankan sesuai petunjuk. |
+| Tanggal | 10 Desember 2026 | |
+| Penguji | Claude (otomasi browser Chromium), **perlu diverifikasi tim** | |
+| Platform | PHP 8.4.14 + server bawaan PHP, MySQL 8.0, **tanpa Docker/Apache** | Docker Compose |
+| Data | `migrate:fresh --seed` | |
 
-## 7. Kesimpulan
+Sebagian skenario mengubah stok langsung di database untuk menyiapkan kondisi, atau mengirim request langsung (tanpa tombol) untuk menguji validasi server.
 
-Secara struktur, LokalMart telah mencakup sebagian besar fitur inti yang dibutuhkan untuk marketplace UMKM. Kesenjangan yang terlihat tidak hanya berkaitan dengan fitur, tetapi juga kelengkapan dokumentasi dan bukti pengujian. Pekerjaan berikutnya adalah memverifikasi alur aplikasi melalui pengujian manual, melengkapi ERD berdasarkan migration aktual, menyelesaikan panduan pengguna, dan mencatat bug yang ditemukan sebagai GitHub Issue.
+> Tabel versi sebelumnya (22/22 Pass) diganti: URL yang disebut (`/login`, `/orders/{id}`) tidak ada di aplikasi, sehingga hasilnya tidak dapat dipakai sebagai bukti.
 
-**Batasan analisis:** Dokumen ini dibuat berdasarkan source code dan dokumentasi proyek yang disebutkan pada bagian ruang lingkup. Status perlu diperbarui apabila hasil pengujian langsung menunjukkan kondisi yang berbeda. Jangan mengubah status menjadi **Ada** atau menyatakan pengujian berhasil sebelum hasilnya benar-benar diperiksa.
+## Ringkasan Putaran 1
+45 skenario: **41 Pass, 4 Fail**. Detail bug dan screenshot ada di [bug-report.md](bug-report.md).
 
-## 8. Catatan Pembagian Penanggung Jawab
-
-Kolom penanggung jawab pada tabel menggunakan peran kerja (Tim Backend, Tim Frontend, dan A3) karena nama anggota yang bertanggung jawab pada setiap modul belum dicantumkan dalam dokumen sumber. Sebelum dikumpulkan, ganti atau lengkapi nama/peran tersebut sesuai pembagian tugas resmi kelompok. A3 mengoordinasikan gap analysis dan pengujian; implementasi perbaikan tetap dikerjakan oleh anggota/tim pemilik modul terkait.
+## Test Case
+| ID | Skenario | Langkah | Hasil diharapkan | Hasil aktual (putaran 1) | Status P1 | Status P2 |
+|---|---|---|---|---|---|---|
+| TC-01 | Login: Login pelanggan valid | Buka /masuk, isi budi@lokalmart.test, Masuk | Masuk ke beranda | Diarahkan ke `/`, pesan: Berhasil masuk. Selamat berbelanja di LokalMart! | Pass | |
+| TC-02 | Login: Password salah | Isi email benar, password salah | Ditolak dengan pesan | Tetap di `/masuk`, pesan: Email atau kata sandi yang Anda masukkan salah. | Pass | |
+| TC-03 | Login: Login admin | Masuk sebagai admin | Masuk ke dashboard admin | Diarahkan ke `/admin/dashboard`, pesan: Selamat datang kembali, Admin Toko LokalMart! | Pass | |
+| TC-04 | Login: Daftar akun baru | Buka /daftar, isi data valid | Akun pelanggan dibuat dan login | Akun dibuat dengan role `customer`, otomatis login, pesan: Pendaftaran berhasil! Selamat datang di LokalMart. | Pass | |
+| TC-05 | Login: Daftar email terpakai | Daftar dengan email Budi | Ditolak | Ditolak, pesan: Email ini sudah terdaftar. Silakan gunakan email lain atau masuk. | Pass | |
+| TC-06 | Login: Logout | Logout, buka /pesanan-saya | Diarahkan ke /masuk | Setelah logout, `/pesanan-saya` dialihkan ke `/masuk` | Pass | |
+| TC-07 | Hak akses: Tamu membuka halaman pelanggan | Buka /keranjang dan /checkout | Diarahkan ke /masuk | `/keranjang` → `/masuk`, `/checkout` → `/masuk` | Pass | |
+| TC-08 | Hak akses: Pelanggan membuka halaman admin | Buka URL /admin/* | 403 | HTTP [403, 403, 403, 403, 403] untuk dashboard, produk, pesanan, laporan, ekspor | Pass | |
+| TC-09 | Hak akses: Pelanggan kirim aksi admin | POST /admin/categories | 403, data tidak berubah | HTTP 403, jumlah kategori tetap 5 | Pass | |
+| TC-10 | CRUD: Tambah, ubah, hapus kategori | Menu Kategori | Semua berhasil | Tambah, ubah, hapus berhasil. Pesan terakhir: Kategori berhasil dihapus. | Pass | |
+| TC-11 | CRUD: Hapus kategori berisi produk | Hapus kategori yang punya produk | Ditolak | Ditolak, pesan: Kategori "Kopi & Minuman" tidak dapat dihapus karena masih memiliki 3 produk terkait. Pindahkan atau hapus produk terlebih dahulu. | Pass | |
+| TC-12 | CRUD: Tambah produk + gambar | Menu Produk, Tambah, unggah PNG | Tersimpan, gambar tampil | Produk tersimpan, gambar `products/…` dapat diakses (HTTP 200) | Pass | |
+| TC-13 | CRUD: Ubah dan hapus produk | Ubah harga/stok, lalu hapus | Berhasil | Harga/stok jadi 17500/9, lalu produk terhapus | Pass | |
+| TC-14 | CRUD: Upload file bukan gambar | Pilih .txt; kirim file palsu langsung | Ditolak | Di form muncul peringatan: Format tidak didukung. Pilih gambar JPG, PNG, atau WebP. Request langsung berisi file palsu `.png` juga ditolak server, tidak ada produk tersimpan | Pass | |
+| TC-15 | Pencarian: Kata kunci ada | Cari 'Kopi' | Hasil relevan | Kopi Arabika Gayo tampil, produk tak relevan tidak tampil | Pass | |
+| TC-16 | Pencarian: Kata kunci tidak ada | Cari 'zzzxqw' | Pesan kosong, tanpa error | Tanpa error, pesan: Belum ada produk yang sesuai dengan filter Anda. | Pass | |
+| TC-17 | Pencarian: Filter + urutan | Kuliner, 30.000–70.000, termurah | Hasil sesuai dan terurut | Hanya Sambal Roa (42.000) lalu Kacang Mete (68.000); Keripik (24.000) tersaring | Pass | |
+| TC-18 | Keranjang: Tambah dan ubah jumlah | Tambah 2 kopi + 1 sabun, klik + | Total benar | Jumlah kopi 3, total tampil Rp 253.000 (3×75.000 + 28.000) | Pass | |
+| TC-19 | Keranjang: Hapus item | Klik Hapus | Item hilang, total diperbarui | Item terhapus, sisa 1 item, total Rp 225.000 | Pass | |
+| TC-20 | Batas stok: Jumlah melebihi stok | Tambah 5 tas (stok 4) | Ditolak | Ditolak, pesan: Jumlah melebihi stok tersedia. Stok "Tas Selempang Rotan Anyaman Bali" tersisa 4 unit. | Pass | |
+| TC-21 | Batas stok: Stok berkurang setelah masuk keranjang | Stok diubah jadi 1 (qty 3), checkout | Ditolak, tidak ada pesanan | Tidak ada pesanan dibuat, pesan: Stok produk "Kopi Arabika Gayo Sangrai 250g" tidak mencukupi. Tersisa 1 unit. | Pass | |
+| TC-22 | Checkout: Alamat terlalu pendek | Isi 'pendek' | Ditolak | Ditolak, pesan: Alamat pengiriman minimal 10 karakter (cantumkan jalan, kecamatan, kota). | Pass | |
+| TC-23 | Checkout: Checkout valid | Isi alamat, Buat Pesanan | Pesanan dibuat, stok berkurang, keranjang kosong | Pesanan dibuat, total 225000, stok kopi 28→25, keranjang 0 item, diarahkan ke halaman pembayaran | Pass | |
+| TC-24 | Checkout: Keranjang kosong | Buka /checkout | Diarahkan ke keranjang | Diarahkan ke `/keranjang`, pesan: Keranjang belanja Anda masih kosong. Silakan pilih produk terlebih dahulu. | Pass | |
+| TC-25 | Checkout: Checkout serentak (klik/request ganda) | 4 request POST /checkout bersamaan | Hanya 1 pesanan | 4 request checkout serentak, diulang 5×: pesanan yang terbentuk per percobaan = [3, 3, 3, 2, 2] | **Fail** (BUG-02) | |
+| TC-26 | Batas stok: Dua pelanggan berebut stok terakhir | Checkout bersamaan, stok 1 | Hanya 1 berhasil, stok 0 | Dua pelanggan checkout stok terakhir serentak 5×: (pesanan, sisa stok) = [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0)] | Pass | |
+| TC-27 | Pembayaran: Bayar simulasi | Pilih QRIS Simulasi, konfirmasi | Diproses, paid_simulated | status `processing`, pembayaran `paid_simulated`, metode QRIS Simulasi | Pass | |
+| TC-28 | Pembayaran: Bayar dua kali | POST bayar lagi | Ditolak (422) | HTTP 422, status pesanan tidak berubah | Pass | |
+| TC-29 | Status: Diproses → Dikirim → Selesai | Admin ubah status | Tersimpan, pelanggan melihat | Diproses → Dikirim → Selesai tersimpan; pelanggan melihat status Selesai | Pass | |
+| TC-30 | Status: Lompat status | Diproses → Selesai | Ditolak (422) | Lompat Diproses→Selesai ditolak HTTP 422 | Pass | |
+| TC-31 | Status: Pelanggan batalkan (belum bayar) | Batalkan, konfirmasi | Dibatalkan, stok kembali | Status `cancelled`, stok 35→33→35 | Pass | |
+| TC-32 | Status: Admin batalkan pesanan Diproses | Pilih Dibatalkan | Dibatalkan, stok kembali | Pesanan Diproses dibatalkan admin, stok kembali 35 | Pass | |
+| TC-33 | Status: Pelanggan batalkan setelah bayar | POST batalkan | Ditolak (422) | HTTP 422, status tetap `processing` | Pass | |
+| TC-34 | Laporan: Omzet dashboard dan laporan | Bandingkan dengan database | Angka sama | Omzet Rp 225.000 (1 transaksi) di dashboard & laporan sama dengan hitungan database; pesanan batal/belum bayar tidak dihitung | Pass | |
+| TC-35 | Laporan: Filter laporan per produk | Filter produk Sabun pada pesanan campuran | Omzet hanya dari Sabun | Kartu omzet menampilkan Rp 103.000 (total seluruh pesanan), padahal penjualan Sabun hanya Rp 28.000 | **Fail** (BUG-03) | |
+| TC-36 | Laporan: Ekspor CSV | Unduh CSV | Baris sesuai jumlah transaksi | CSV terunduh, 1 baris data = 1 transaksi | Pass | |
+| TC-37 | Laporan: Rentang tanggal terbalik | dari > sampai | Ditolak | Ditolak, pesan: Tanggal akhir tidak boleh lebih awal dari tanggal awal. | Pass | |
+| TC-38 | Antar-pelanggan: Lihat pesanan orang lain | Siti buka pesanan Budi | 403 | Detail HTTP 403, pembayaran HTTP 403 | Pass | |
+| TC-39 | Antar-pelanggan: Bayar/batalkan pesanan orang lain | Siti POST ke pesanan Budi | 403, status tetap | Bayar HTTP 403, batal HTTP 403, status tetap `pending_payment` | Pass | |
+| TC-40 | Antar-pelanggan: Ubah keranjang orang lain | Siti PATCH/DELETE item Budi | 403 | Ubah HTTP 403, hapus HTTP 403 | Pass | |
+| TC-41 | Keamanan: Request tanpa token CSRF | POST /keranjang tanpa token | 419 | POST tanpa token CSRF → HTTP 419 | Pass | |
+| TC-42 | CRUD: Hapus produk yang pernah dipesan | Hapus produk | Ditolak | Ditolak: produk tetap ada. Produk "Kopi Arabika Gayo Sangrai 250g" tidak dapat dihapus karena sudah tercatat dalam riwayat pesanan. Anda dapat mengatur stok menjadi 0. | Pass | |
+| TC-43 | Responsif: Lebar ponsel 390 px | Buka 9 halaman utama | Tanpa scroll horizontal | 9 halaman pada lebar 390 px tanpa scroll horizontal | Pass | |
+| TC-44 | Deployment: install dependensi di PHP 8.3 | `composer install` dari lock file | Berhasil | Gagal: lima paket butuh PHP ≥ 8.4.1 | **Fail** (BUG-01) | |
+| TC-45 | Deployment: `APP_KEY` kosong sesuai `.env.example` | Jalankan dengan variabel `APP_KEY` kosong | Halaman terbuka | HTTP 500 `MissingAppKeyException` | **Fail** (BUG-04) | |
