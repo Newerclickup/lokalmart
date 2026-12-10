@@ -1,9 +1,8 @@
 # Dokumentasi Pengujian Manual (Test Case) — LokalMart
 
-Dokumen ini berisi daftar skenario pengujian fungsional dan aturan bisnis pada aplikasi **LokalMart** yang disusun oleh **A3 (QA Manual & Dokumentasi)**.
+Dokumen ini berisi daftar skenario pengujian fungsional dan aturan bisnis pada aplikasi **LokalMart** y
 
 - **Lingkungan Pengujian:** Lokal (`http://localhost:8080` via Docker Compose)
-- **Penguji:** A3 (Hilwa)
 - **Putaran Pengujian:** Putaran 1 (Uji Fungsional & Aturan Bisnis Awal)
 
 ---
