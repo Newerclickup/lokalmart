@@ -17,6 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('home'));
+
+        // Webhook Midtrans dipanggil server eksternal, tanpa token CSRF browser
+        $middleware->validateCsrfTokens(except: ['webhook/midtrans']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
