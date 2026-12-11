@@ -15,8 +15,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-// Webhook Midtrans (bypass CSRF)
-Route::post('/webhook/midtrans', [MidtransWebhookController::class, 'handle'])->withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class]);
+// Webhook Midtrans (CSRF dikecualikan di bootstrap/app.php)
+Route::post('/webhook/midtrans', [MidtransWebhookController::class, 'handle']);
 
 // Katalog Produk Publik
 Route::get('/', [ProductController::class, 'index'])->name('home');
