@@ -19,6 +19,7 @@ class Order extends Model
 
     public const PAYMENT_UNPAID = 'unpaid';
     public const PAYMENT_PAID_SIMULATED = 'paid_simulated';
+    public const PAYMENT_PAID = 'paid';
     public const PAYMENT_CANCELLED = 'cancelled';
 
     protected $fillable = [
@@ -29,6 +30,9 @@ class Order extends Model
         'payment_status',
         'shipping_address',
         'payment_method_simulation',
+        'payment_method',
+        'midtrans_snap_token',
+        'midtrans_transaction_id',
         'paid_at',
         'origin_lat',
         'origin_lng',
@@ -74,6 +78,7 @@ class Order extends Model
         return [
             self::PAYMENT_UNPAID => 'Belum Dibayar',
             self::PAYMENT_PAID_SIMULATED => 'Lunas (Simulasi)',
+            self::PAYMENT_PAID => 'Lunas',
             self::PAYMENT_CANCELLED => 'Dibatalkan',
         ];
     }
