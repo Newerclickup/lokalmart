@@ -71,6 +71,20 @@
             @endif
         </div>
 
+        {{-- Peta Pelacakan saat Dikirim --}}
+        @if($order->status === \App\Models\Order::STATUS_SHIPPED)
+            <div>
+                <h2 class="text-sm font-bold text-gray-900 mb-3">Pelacakan Pengiriman</h2>
+                <iframe
+                    class="w-full h-80 rounded-xl border border-gray-200"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?saddr={{ urlencode(config('services.store.address', 'Jakarta, Indonesia')) }}&daddr={{ urlencode($order->shipping_address) }}&output=embed">
+                </iframe>
+                <p class="text-xs text-gray-500 mt-2">Rute dari toko ke alamat pengiriman.</p>
+            </div>
+        @endif
+
         {{-- Informasi Pengiriman & Pembayaran --}}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">

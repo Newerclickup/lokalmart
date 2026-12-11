@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\CartItem;
 use App\Services\CheckoutService;
+use App\Services\MidtransService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class CheckoutController extends Controller
@@ -37,7 +39,7 @@ class CheckoutController extends Controller
         ]);
     }
 
-    public function store(Request $request, CheckoutService $checkoutService): RedirectResponse
+    public function store(Request $request, CheckoutService $checkoutService, MidtransService $midtrans): RedirectResponse
     {
         $validated = $request->validate([
             'shipping_address' => ['required', 'string', 'min:10', 'max:1000'],
@@ -49,7 +51,28 @@ class CheckoutController extends Controller
 
         $order = $checkoutService->placeOrder($request->user(), $validated['shipping_address']);
 
+        // Dev mode: skip payment jika MIDTRANS_SERVER_KEY kosong
+        if (empty(config('services.midtrans.server_key'))) {
+            $order->update([
+                'payment_status' => 'paid',
+                'status' => \App\Models\Order::STATUS_PROCESSING,
+                'payment_method' => 'dev_bypass',
+                'paid_at' => now(),
+            ]);
+            return redirect()->route('orders.show', $order)
+                ->with('success', "Pesanan {$order->order_code} berhasil dibuat dan langsung diproses (dev mode).");
+        }
+
+        // Sandbox/Production: generate Snap token
+        try {
+            $snapToken = $midtrans->createSnapToken($order);
+            $order->update(['midtrans_snap_token' => $snapToken]);
+        } catch (\Exception $e) {
+            // ponytail: fallback ke simulasi jika Midtrans gagal
+            Log::warning('Midtrans snap token failed: ' . $e->getMessage());
+        }
+
         return redirect()->route('orders.payment', $order)
-            ->with('success', "Pesanan {$order->order_code} berhasil dibuat! Silakan lakukan simulasi pembayaran.");
+            ->with('success', "Pesanan {$order->order_code} berhasil dibuat! Silakan lakukan pembayaran.");
     }
 }
