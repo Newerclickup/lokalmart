@@ -72,10 +72,16 @@
         </div>
 
         {{-- Peta Pelacakan saat Dikirim --}}
-        @if($order->status === \App\Models\Order::STATUS_SHIPPED && $order->origin_lat && $order->destination_lat)
+        @if($order->status === \App\Models\Order::STATUS_SHIPPED)
             <div>
                 <h2 class="text-sm font-bold text-gray-900 mb-3">Pelacakan Pengiriman</h2>
-                <div id="tracking-map" class="h-80 rounded-xl border border-gray-200 overflow-hidden"></div>
+                <iframe
+                    class="w-full h-80 rounded-xl border border-gray-200"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?saddr={{ urlencode(config('services.store.address', 'Jakarta, Indonesia')) }}&daddr={{ urlencode($order->shipping_address) }}&output=embed">
+                </iframe>
+                <p class="text-xs text-gray-500 mt-2">Rute dari toko ke alamat pengiriman.</p>
             </div>
         @endif
 
@@ -153,33 +159,4 @@
             />
         @endif
     </div>
-
-    @if($order->status === \App\Models\Order::STATUS_SHIPPED && $order->origin_lat && $order->destination_lat)
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-        <script>
-            const map = L.map('tracking-map').setView([{{ ($order->origin_lat + $order->destination_lat) / 2 }}, {{ ($order->origin_lng + $order->destination_lng) / 2 }}], 10);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(map);
-
-            const originIcon = L.icon({
-                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
-                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
-                iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
-            });
-            const destIcon = L.icon({
-                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
-                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
-                iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
-            });
-
-            L.marker([{{ $order->origin_lat }}, {{ $order->origin_lng }}], {icon: originIcon}).addTo(map).bindPopup('Asal');
-            L.marker([{{ $order->destination_lat }}, {{ $order->destination_lng }}], {icon: destIcon}).addTo(map).bindPopup('Tujuan');
-            L.polyline([
-                [{{ $order->origin_lat }}, {{ $order->origin_lng }}],
-                [{{ $order->destination_lat }}, {{ $order->destination_lng }}]
-            ], {color: '#ff6b35', weight: 3, dashArray: '10, 10'}).addTo(map);
-        </script>
-    @endif
 @endsection
