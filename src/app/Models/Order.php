@@ -30,6 +30,10 @@ class Order extends Model
         'shipping_address',
         'payment_method_simulation',
         'paid_at',
+        'origin_lat',
+        'origin_lng',
+        'destination_lat',
+        'destination_lng',
     ];
 
     protected function casts(): array
@@ -37,6 +41,10 @@ class Order extends Model
         return [
             'total_price' => 'integer',
             'paid_at' => 'datetime',
+            'origin_lat' => 'float',
+            'origin_lng' => 'float',
+            'destination_lat' => 'float',
+            'destination_lng' => 'float',
         ];
     }
 
