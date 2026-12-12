@@ -1,7 +1,7 @@
 # Pengujian Manual LokalMart
 
 ## Ringkasan Putaran 1
-47 skenario: **42 Pass, 5 Fail**. Detail bug dan screenshot ada di [bug-report.md](bug-report.md).
+50 skenario: **42 Pass, 5 Fail, 3 belum diuji**. Daftar bug ada di bagian bawah dokumen ini.
 
 ## Test Case
 | ID | Skenario | Langkah | Hasil diharapkan | Hasil aktual (putaran 1) | Status P1 | Status P2 |
@@ -53,3 +53,15 @@
 | TC-45 | Deployment: `APP_KEY` kosong sesuai `.env.example` | Jalankan dengan variabel `APP_KEY` kosong | Halaman terbuka | HTTP 500 `MissingAppKeyException` | **Fail** (BUG-04) | |
 | TC-46 | Pembayaran: Bayar lewat Midtrans sandbox | Checkout, bayar di simulator | Pesanan jadi Diproses | Pesanan LM-20261212-KX7Q (Rp 25.000) berstatus Diproses | Pass | |
 | TC-47 | Laporan: Omzet setelah bayar lewat Midtrans | Bandingkan omzet dashboard sebelum dan sesudah bayar | Omzet naik Rp 25.000 | Omzet tetap Rp 151.000 | **Fail** (BUG-05) | |
+| TC-48 | Pembayaran: Kedaluwarsa | Checkout, biarkan sampai batas waktu bayar habis | Pesanan batal, stok kembali | | Belum diuji | |
+| TC-49 | Pembayaran: Bayar setelah dibatalkan | Buka QR, batalkan pesanan, lalu bayar QR tersebut | Pesanan tetap batal | | Belum diuji | |
+| TC-50 | Keamanan: Notifikasi webhook palsu | Kirim POST buatan sendiri ke /webhook/midtrans | Ditolak, status pesanan tidak berubah | | Belum diuji | |
+
+## Daftar Bug
+| ID | Test case | Ringkasan |
+|---|---|---|
+| BUG-01 | TC-44 | `composer install` gagal di PHP 8.3 |
+| BUG-02 | TC-25 | Request checkout serentak membuat lebih dari satu pesanan |
+| BUG-03 | TC-35 | Filter laporan per produk menjumlahkan total seluruh pesanan |
+| BUG-04 | TC-45 | `APP_KEY` kosong menyebabkan HTTP 500 |
+| BUG-05 | TC-47 | Omzet tidak naik setelah pembayaran lewat Midtrans |
