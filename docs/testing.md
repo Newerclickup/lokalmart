@@ -1,7 +1,7 @@
 # Pengujian Manual LokalMart
 
 ## Ringkasan Putaran 1
-45 skenario: **41 Pass, 4 Fail**. Detail bug dan screenshot ada di [bug-report.md](bug-report.md).
+47 skenario: **42 Pass, 5 Fail**. Detail bug dan screenshot ada di [bug-report.md](bug-report.md).
 
 ## Test Case
 | ID | Skenario | Langkah | Hasil diharapkan | Hasil aktual (putaran 1) | Status P1 | Status P2 |
@@ -51,5 +51,5 @@
 | TC-43 | Responsif: Lebar ponsel 390 px | Buka 9 halaman utama | Tanpa scroll horizontal | 9 halaman pada lebar 390 px tanpa scroll horizontal | Pass | |
 | TC-44 | Deployment: install dependensi di PHP 8.3 | `composer install` dari lock file | Berhasil | Gagal: lima paket butuh PHP ≥ 8.4.1 | **Fail** (BUG-01) | |
 | TC-45 | Deployment: `APP_KEY` kosong sesuai `.env.example` | Jalankan dengan variabel `APP_KEY` kosong | Halaman terbuka | HTTP 500 `MissingAppKeyException` | **Fail** (BUG-04) | |
-| TC-46 | Pembayaran: Bayar lewat Midtrans sandbox | Checkout, bayar di simulator | Pesanan jadi Diproses | Pesanan LM-20261212-KX7Q berstatus Diproses | | Pass |
-| TC-47 | Laporan: Omzet setelah bayar Midtrans | Bandingkan omzet sebelum dan sesudah bayar | Omzet naik Rp 25.000 | Omzet tetap Rp 151.000 | | **Fail** (BUG-05) |
+| TC-46 | Pembayaran: Bayar lewat Midtrans sandbox | Checkout, bayar di simulator | Pesanan jadi Diproses | Pesanan LM-20261212-KX7Q (Rp 25.000) berstatus Diproses | Pass | |
+| TC-47 | Laporan: Omzet setelah bayar lewat Midtrans | Bandingkan omzet dashboard sebelum dan sesudah bayar | Omzet naik Rp 25.000 | Omzet tetap Rp 151.000 | **Fail** (BUG-05) | |
