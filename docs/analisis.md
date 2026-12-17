@@ -121,7 +121,7 @@ Pelanggan dapat melakukan registrasi, login, melihat katalog, mencari produk, me
 
 ### Gambar 7.1 Use Case Diagram LokalMart
 
-![Use Case Diagram LokalMart](images/use-case.png)
+![Use Case Diagram](images/Use%20Case%20Diagram.png)
 
 ## 8. Perancangan Flowchart Sistem
 
@@ -133,7 +133,7 @@ Flowchart dibagi menjadi lima proses utama, yaitu tiga proses dari sisi pelangga
 
 Flowchart ini menggambarkan proses pelanggan melakukan registrasi akun atau login ke dalam aplikasi. Sistem memeriksa data autentikasi sebelum memberikan akses ke halaman pelanggan.
 
-![Flowchart Login dan Registrasi Pelanggan](images/flowchart-1.png)
+![Registrasi dan Login](images/Gambar_1_Registrasi_dan_Login.png)
 
 **Gambar 8.1 Flowchart Login dan Registrasi Pelanggan**
 
@@ -141,7 +141,7 @@ Flowchart ini menggambarkan proses pelanggan melakukan registrasi akun atau logi
 
 Flowchart ini menggambarkan proses pelanggan melihat katalog, memilih produk, menambahkan produk ke keranjang, serta mengubah atau menghapus jumlah produk yang dipilih.
 
-![Flowchart Belanja dan Keranjang](images/flowchart-2.png)
+![CRUD Keranjang Belanja](images/Gambar_2_CRUD_Keranjang_Belanja.png)
 
 **Gambar 8.2 Flowchart Belanja dan Keranjang Pelanggan**
 
@@ -149,7 +149,7 @@ Flowchart ini menggambarkan proses pelanggan melihat katalog, memilih produk, me
 
 Flowchart ini menggambarkan proses pelanggan melakukan checkout. Sistem memeriksa ketersediaan stok, menghitung total pesanan, menyimpan transaksi, dan melanjutkan proses pembayaran simulasi.
 
-![Flowchart Checkout dan Pembayaran](images/flowchart-3.png)
+![Katalog dan Checkout](images/Gambar_3_Katalog_dan_Checkout.png)
 
 **Gambar 8.3 Flowchart Checkout dan Pembayaran**
 
@@ -157,7 +157,7 @@ Flowchart ini menggambarkan proses pelanggan melakukan checkout. Sistem memeriks
 
 Flowchart ini menggambarkan proses Administrator Toko mengelola data kategori dan produk, mulai dari melihat data, menambahkan data baru, mengubah informasi, hingga menghapus data sesuai ketentuan sistem.
 
-![Flowchart Pengelolaan Produk dan Kategori](images/flowchart-4.png)
+![Pembayaran dan Pembatalan Pesanan](images/Gambar_4_Pembayaran_dan_Pembatalan_Pesanan.png)
 
 **Gambar 8.4 Flowchart Pengelolaan Produk dan Kategori**
 
@@ -165,7 +165,7 @@ Flowchart ini menggambarkan proses Administrator Toko mengelola data kategori da
 
 Flowchart ini menggambarkan proses Administrator Toko melihat pesanan pelanggan, memeriksa detail transaksi, dan memperbarui status pesanan sesuai alur yang telah ditentukan sistem.
 
-![Flowchart Pengelolaan Status Pesanan](images/flowchart-5.png)
+![CRUD Kategori](images/Gambar_6_CRUD_Kategori.png)
 
 **Gambar 8.5 Flowchart Pengelolaan Status Pesanan**
 
